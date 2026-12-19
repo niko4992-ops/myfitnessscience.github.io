@@ -479,514 +479,418 @@
 
     <script>
         // ==========================================
-        // 1. LIBRERIA MINI-ANIMAZIONI SVG VETTORIALI
+        // 1. LIBRERIA ANIMAZIONI SVG BIOMECCANICHE
         // ==========================================
         function getSvgAnimation(type) {
-            const svgs = {
-                jump: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-jump"><circle cx="32" cy="18" r="4"/><path d="M32,22 L32,37 M32,26 L22,18 M32,26 L42,18 M32,37 L27,51 M32,37 L37,51"/></g></svg>`,
-                tuck: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-tuck"><circle cx="32" cy="18" r="4"/><path d="M32,22 L32,35 M32,26 L23,31 M32,26 L41,31 M32,35 L23,31 L26,41 M32,35 L41,31 L38,41"/></g></svg>`,
-                squat: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-squat"><line class="svg-equip" x1="16" y1="22" x2="48" y2="22"/><circle cx="32" cy="15" r="4"/><path d="M32,19 L32,34 M32,23 L22,23 M32,23 L42,23 M32,34 L25,44 L26,53 M32,34 L39,44 L38,53"/></g></svg>`,
-                lunge: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="42" y="42" width="14" height="14" rx="2"/><g class="anim-lunge"><circle cx="28" cy="14" r="4"/><path d="M28,18 L28,33 M28,22 L23,33 M28,22 L33,33 M28,33 L20,43 L20,53 M28,33 L37,42 L44,42"/></g></svg>`,
-                drop: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="8" y="40" width="16" height="16" rx="2"/><g class="anim-drop"><circle cx="32" cy="18" r="4"/><path d="M32,22 L32,35 M32,25 L24,31 M32,25 L40,31 M32,35 L27,45 L28,53 M32,35 L37,45 L36,53"/></g></svg>`,
-                calf: `<svg viewBox="0 0 64 64"><rect class="svg-equip" x="18" y="48" width="28" height="8" rx="2"/><g class="anim-calf"><circle cx="32" cy="14" r="4"/><path d="M32,18 L32,34 M32,22 L25,31 M32,22 L39,31 M32,34 L30,48 M32,34 L38,42"/></g></svg>`,
-                balance: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="10" y1="56" x2="54" y2="56"/><g class="anim-balance"><circle cx="32" cy="14" r="4"/><path d="M32,18 L32,35 M20,25 L44,25 M32,35 L32,54 M32,35 L42,41 L40,48"/></g></svg>`,
-                deadbug: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="52" x2="58" y2="52"/><circle cx="16" cy="46" r="4"/><path d="M20,48 L42,48"/><path class="anim-db-arm" d="M24,46 L24,28"/><path class="anim-db-leg" d="M40,48 L40,32 L50,32"/></svg>`,
-                pallof: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="10" y1="12" x2="10" y2="56"/><circle cx="28" cy="15" r="4"/><path d="M28,19 L28,36 M28,36 L24,54 M28,36 L32,54"/><g class="anim-pallof"><line class="svg-equip" x1="10" y1="27" x2="36" y2="27"/><path d="M28,24 L38,27"/></g></svg>`,
-                band: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="10" y1="56" x2="54" y2="56"/><circle cx="32" cy="15" r="4"/><path d="M32,19 L32,37 M32,37 L27,54 M32,37 L37,54"/><g class="anim-band"><path d="M16,26 L48,26"/><circle cx="16" cy="26" r="2"/><circle cx="48" cy="26" r="2"/></g></svg>`,
-                bench: `<svg viewBox="0 0 64 64"><rect class="svg-equip" x="12" y="42" width="40" height="5" rx="2"/><line class="svg-equip" x1="18" y1="47" x2="18" y2="56"/><line class="svg-equip" x1="46" y1="47" x2="46" y2="56"/><circle cx="18" cy="36" r="3.5"/><path d="M22,39 L44,39 L50,52"/><g class="anim-bench"><path d="M30,39 L30,22"/><line class="svg-accent" x1="25" y1="22" x2="35" y2="22"/></g></svg>`,
-                row: `<svg viewBox="0 0 64 64"><rect class="svg-equip" x="10" y="42" width="24" height="5" rx="2"/><circle cx="20" cy="24" r="3.5"/><path d="M23,27 L42,32 L46,54 M26,29 L22,42"/><g class="anim-row"><path d="M32,30 L32,46"/><line class="svg-accent" x1="28" y1="46" x2="36" y2="46"/></g></svg>`,
-                press: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="30" cy="20" r="4"/><path d="M30,24 L30,39 L20,46 L20,54 M30,39 L38,54 L46,54"/><g class="anim-press"><path d="M30,27 L38,16"/><circle class="svg-accent" cx="38" cy="14" r="2.5"/></g></svg>`,
-                pullup: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="10" y1="12" x2="54" y2="12"/><g class="anim-pullup"><circle cx="32" cy="22" r="4"/><path d="M32,26 L32,41 M22,12 L25,24 L32,26 M42,12 L39,24 L32,26 M32,41 L28,54 M32,41 L36,54"/></g></svg>`,
-                sprint: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><g class="anim-sprint"><circle cx="34" cy="17" r="4"/><path d="M33,21 L29,35 M31,25 L41,28 M31,25 L22,30 M29,35 L38,44 L34,54 M29,35 L21,45 L17,53"/></g></svg>`,
-                hanging: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="14" y1="10" x2="50" y2="10"/><circle cx="32" cy="19" r="3.5"/><path d="M26,10 L28,22 L32,23 M38,10 L36,22 L32,23 M32,23 L32,35"/><g class="anim-hang-legs"><path d="M32,35 L32,53"/></g></svg>`,
-                hollow: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="52" x2="58" y2="52"/><g class="anim-hollow"><circle cx="18" cy="40" r="3.5"/><path d="M10,36 L22,43 L38,46 L54,39"/></g></svg>`,
-                rdl: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><path d="M30,36 L30,54"/><g class="anim-rdl"><circle cx="30" cy="14" r="4"/><path d="M30,18 L30,36 M30,23 L36,36"/><line class="svg-accent" x1="33" y1="37" x2="39" y2="37"/></g></svg>`,
-                swing: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="28" cy="16" r="4"/><path d="M28,20 L28,36 M28,36 L23,54 M28,36 L33,54"/><g class="anim-swing"><path d="M28,24 L42,32"/><circle class="svg-accent" cx="45" cy="33" r="3.5"/></g></svg>`,
-                slam: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="28" cy="18" r="4"/><path d="M28,22 L28,38 M28,38 L24,54 M28,38 L34,54"/><g class="anim-slam"><path d="M28,26 L42,26"/><circle class="svg-accent" cx="44" cy="26" r="4"/></g></svg>`,
-                pushup: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><g class="anim-pushup"><circle cx="46" cy="34" r="3.5"/><path d="M14,50 L42,37 M40,38 L42,52"/></g></svg>`,
-                carry: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-carry"><circle cx="32" cy="14" r="4"/><path d="M32,18 L32,36 M32,22 L25,33 M32,22 L39,35 M32,36 L28,54 M32,36 L36,54"/><rect class="svg-accent" x="37" y="36" width="5" height="7" rx="1"/></g></svg>`,
-                skater: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><g class="anim-skater"><circle cx="32" cy="16" r="4"/><path d="M32,20 L30,35 M31,24 L21,29 M31,24 L41,28 M30,35 L27,52 M30,35 L40,46"/></g></svg>`,
-                nordic: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><path class="svg-equip" d="M12,52 L24,52"/><g class="anim-nordic"><circle cx="24" cy="18" r="4"/><path d="M24,22 L24,52 M24,28 L33,34"/></g></svg>`,
-                boxjump: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="36" y="40" width="18" height="16" rx="2"/><g class="anim-boxjump"><circle cx="20" cy="22" r="3.5"/><path d="M20,26 L20,39 M20,29 L28,24 M20,39 L16,52 M20,39 L24,52"/></g></svg>`,
-                tibialis: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><line class="svg-equip" x1="16" y1="10" x2="16" y2="56"/><circle cx="22" cy="18" r="3.5"/><path d="M22,22 L24,38 L36,54"/><g class="anim-tibialis"><path d="M36,54 L46,54"/></g></svg>`,
-                sideplank: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><circle cx="16" cy="34" r="3.5"/><path d="M18,38 L36,42 L52,52 M20,39 L20,52"/><g class="anim-sideplank-leg"><path d="M36,40 L52,44"/></g></svg>`,
-                pullover: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="12" y1="10" x2="12" y2="56"/><circle cx="36" cy="16" r="4"/><path d="M36,20 L34,37 M34,37 L29,54 M34,37 L39,54"/><g class="anim-pullover"><line class="svg-equip" x1="12" y1="16" x2="22" y2="24"/><path d="M34,24 L22,24"/></g></svg>`,
-                facepull: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="10" y1="12" x2="10" y2="56"/><circle cx="40" cy="18" r="4"/><path d="M40,22 L40,38 M40,38 L35,54 M40,38 L45,54"/><g class="anim-facepull"><line class="svg-equip" x1="10" y1="22" x2="32" y2="22"/><path d="M40,25 L30,22"/></g></svg>`,
-                abwheel: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><g class="anim-abwheel"><circle cx="36" cy="32" r="3.5"/><path d="M18,52 L24,42 L36,36 L44,48"/><circle class="svg-accent" cx="45" cy="50" r="3.5"/></g></svg>`,
-                hopstick: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><g class="anim-hopstick"><circle cx="32" cy="16" r="4"/><path d="M32,20 L32,36 M32,24 L23,28 M32,24 L41,28 M32,36 L30,53 M32,36 L40,42"/></g></svg>`,
-                hipthrust: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><rect class="svg-equip" x="8" y="38" width="14" height="16" rx="2"/><circle cx="16" cy="32" r="3.5"/><g class="anim-hipthrust"><path d="M20,38 L38,38 L46,52"/><circle class="svg-accent" cx="35" cy="35" r="3"/></g></svg>`,
-                rotthrow: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><line class="svg-equip" x1="54" y1="12" x2="54" y2="56"/><circle cx="24" cy="17" r="4"/><path d="M24,21 L24,38 M24,38 L19,54 M24,38 L29,54 M24,26 L34,28"/><g class="anim-rotthrow"><circle class="svg-accent" cx="37" cy="28" r="4"/></g></svg>`
+            const icons = {
+                jump: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-jump"><circle cx="32" cy="18" r="4"/><line x1="32" y1="22" x2="32" y2="38"/><line x1="32" y1="26" x2="22" y2="16"/><line x1="32" y1="26" x2="42" y2="16"/><line x1="32" y1="38" x2="26" y2="52"/><line x1="32" y1="38" x2="38" y2="52"/></g></svg>`,
+                tuck: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-tuck"><circle cx="32" cy="18" r="4"/><line x1="32" y1="22" x2="32" y2="36"/><line x1="32" y1="26" x2="22" y2="20"/><line x1="32" y1="26" x2="42" y2="20"/><path d="M32,36 L24,42 L28,50 M32,36 L40,42 L36,50"/></g></svg>`,
+                squat: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-squat"><circle cx="32" cy="14" r="4"/><line x1="32" y1="18" x2="32" y2="34"/><line class="svg-equip" x1="14" y1="38" x2="50" y2="38"/><line x1="32" y1="22" x2="22" y2="38"/><line x1="32" y1="22" x2="42" y2="38"/><line x1="32" y1="34" x2="24" y2="48"/><line x1="32" y1="34" x2="40" y2="48"/></g></svg>`,
+                lunge: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><rect class="svg-equip" x="8" y="42" width="12" height="14" rx="2"/><g class="anim-lunge"><circle cx="36" cy="14" r="4"/><line x1="36" y1="18" x2="36" y2="34"/><line x1="36" y1="23" x2="36" y2="36"/><line x1="36" y1="34" x2="46" y2="44"/><line x1="46" y1="44" x2="46" y2="54"/><line x1="36" y1="34" x2="24" y2="42"/><line x1="24" y1="42" x2="16" y2="42"/></g></svg>`,
+                drop: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="8" y="38" width="16" height="18" rx="2"/><g class="anim-drop"><circle cx="28" cy="18" r="4"/><line x1="28" y1="22" x2="28" y2="36"/><line x1="28" y1="26" x2="38" y2="30"/><line x1="28" y1="36" x2="24" y2="48"/><line x1="28" y1="36" x2="34" y2="48"/></g></svg>`,
+                calf: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><rect class="svg-equip" x="20" y="48" width="24" height="8" rx="1"/><g class="anim-calf"><circle cx="32" cy="14" r="4"/><line x1="32" y1="18" x2="32" y2="34"/><line x1="32" y1="24" x2="24" y2="30"/><line x1="32" y1="24" x2="40" y2="30"/><line x1="32" y1="34" x2="32" y2="48"/><line x1="32" y1="34" x2="40" y2="42"/></g></svg>`,
+                nordic: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="12" y1="52" x2="24" y2="52"/><g class="anim-nordic"><circle cx="24" cy="16" r="4"/><line x1="24" y1="20" x2="24" y2="52"/><line x1="24" y1="26" x2="34" y2="32"/></g></svg>`,
+                boxjump: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="38" y="36" width="18" height="20" rx="2"/><g class="anim-boxjump"><circle cx="18" cy="24" r="3.5"/><line x1="18" y1="28" x2="18" y2="42"/><line x1="18" y1="32" x2="26" y2="26"/><line x1="18" y1="42" x2="14" y2="54"/><line x1="18" y1="42" x2="22" y2="54"/></g></svg>`,
+                balance: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-balance"><circle cx="32" cy="14" r="4"/><line x1="32" y1="18" x2="32" y2="36"/><line x1="18" y1="24" x2="46" y2="24"/><line x1="32" y1="36" x2="32" y2="54"/><line x1="32" y1="36" x2="42" y2="44"/></g></svg>`,
+                deadbug: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="52" x2="56" y2="52"/><circle cx="16" cy="44" r="4"/><line x1="20" y1="46" x2="40" y2="46"/><g class="anim-db-arm"><line x1="24" y1="44" x2="24" y2="26"/></g><g class="anim-db-leg"><line x1="38" y1="46" x2="46" y2="32"/><line x1="46" y1="32" x2="54" y2="36"/></g></svg>`,
+                pallof: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="10" y1="12" x2="10" y2="56"/><circle cx="28" cy="16" r="4"/><line x1="28" y1="20" x2="28" y2="38"/><line x1="28" y1="38" x2="22" y2="54"/><line x1="28" y1="38" x2="34" y2="54"/><g class="anim-pallof"><line class="svg-equip" x1="10" y1="28" x2="34" y2="28"/><line x1="28" y1="26" x2="36" y2="28"/></g></svg>`,
+                band: `<svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="4"/><line x1="32" y1="20" x2="32" y2="42"/><line x1="32" y1="42" x2="26" y2="56"/><line x1="32" y1="42" x2="38" y2="56"/><g class="anim-band"><line x1="14" y1="26" x2="50" y2="26"/><circle class="svg-accent" cx="14" cy="26" r="2"/><circle class="svg-accent" cx="50" cy="26" r="2"/></g></svg>`,
+                tibialis: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line class="svg-equip" x1="16" y1="10" x2="16" y2="56"/><circle cx="22" cy="16" r="4"/><line x1="22" y1="20" x2="26" y2="36"/><line x1="26" y1="36" x2="36" y2="54"/><g class="anim-tibialis"><line x1="36" y1="54" x2="48" y2="54"/></g></svg>`,
+                sideplank: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="54" x2="56" y2="54"/><circle cx="16" cy="34" r="3.5"/><line x1="18" y1="38" x2="18" y2="52"/><line x1="18" y1="38" x2="36" y2="42"/><line x1="36" y1="42" x2="52" y2="52"/><g class="anim-sideplank-leg"><line x1="36" y1="40" x2="52" y2="44"/></g></svg>`,
+                bench: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><rect class="svg-equip" x="14" y="42" width="36" height="6" rx="2"/><circle cx="18" cy="36" r="3.5"/><line x1="22" y1="38" x2="44" y2="38"/><g class="anim-bench"><line x1="28" y1="38" x2="28" y2="22"/><line class="svg-equip" x1="22" y1="22" x2="34" y2="22"/></g></svg>`,
+                row: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="22" cy="22" r="4"/><line x1="26" y1="26" x2="42" y2="34"/><line x1="42" y1="34" x2="46" y2="54"/><line x1="42" y1="34" x2="34" y2="54"/><g class="anim-row"><line x1="28" y1="28" x2="28" y2="42"/><circle class="svg-accent" cx="28" cy="44" r="3"/></g></svg>`,
+                press: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="30" cy="22" r="4"/><line x1="30" y1="26" x2="30" y2="42"/><line x1="30" y1="42" x2="20" y2="54"/><line x1="30" y1="42" x2="42" y2="54"/><g class="anim-press"><line x1="30" y1="30" x2="40" y2="16"/><circle class="svg-accent" cx="42" cy="14" r="3"/></g></svg>`,
+                pullup: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="12" y1="10" x2="52" y2="10"/><g class="anim-pullup"><circle cx="32" cy="22" r="4"/><line x1="32" y1="26" x2="32" y2="42"/><line x1="32" y1="28" x2="22" y2="10"/><line x1="32" y1="28" x2="42" y2="10"/><line x1="32" y1="42" x2="28" y2="54"/><line x1="32" y1="42" x2="36" y2="54"/></g></svg>`,
+                extrot: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="10" y1="12" x2="10" y2="56"/><circle cx="34" cy="16" r="4"/><line x1="34" y1="20" x2="34" y2="42"/><line x1="34" y1="42" x2="28" y2="56"/><line x1="34" y1="42" x2="40" y2="56"/><g class="anim-pallof"><line class="svg-equip" x1="10" y1="30" x2="42" y2="30"/><line x1="34" y1="24" x2="34" y2="32"/><line x1="34" y1="32" x2="44" y2="30"/></g></svg>`,
+                pullover: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="10" y1="10" x2="10" y2="56"/><circle cx="38" cy="18" r="4"/><line x1="38" y1="22" x2="34" y2="40"/><line x1="34" y1="40" x2="30" y2="56"/><line x1="34" y1="40" x2="42" y2="56"/><g class="anim-pullover"><line x1="34" y1="24" x2="18" y2="24"/><line class="svg-equip" x1="10" y1="14" x2="18" y2="24"/></g></svg>`,
+                facepull: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="10" y1="10" x2="10" y2="56"/><circle cx="42" cy="18" r="4"/><line x1="42" y1="22" x2="42" y2="42"/><line x1="42" y1="42" x2="36" y2="56"/><line x1="42" y1="42" x2="48" y2="56"/><g class="anim-facepull"><line class="svg-equip" x1="10" y1="22" x2="34" y2="22"/><line x1="42" y1="26" x2="32" y2="22"/></g></svg>`,
+                sprint: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-sprint"><circle cx="32" cy="16" r="4"/><line x1="32" y1="20" x2="30" y2="36"/><line x1="30" y1="26" x2="20" y2="30"/><line x1="30" y1="26" x2="42" y2="24"/><line x1="30" y1="36" x2="22" y2="52"/><line x1="30" y1="36" x2="40" y2="52"/></g></svg>`,
+                hangleg: `<svg viewBox="0 0 64 64"><line class="svg-equip" x1="14" y1="10" x2="50" y2="10"/><circle cx="32" cy="20" r="3.5"/><line x1="32" y1="24" x2="32" y2="36"/><line x1="32" y1="24" x2="26" y2="10"/><line x1="32" y1="24" x2="38" y2="10"/><g class="anim-hang-legs"><line x1="32" y1="36" x2="32" y2="54"/></g></svg>`,
+                hollow: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><g class="anim-hollow"><circle cx="16" cy="40" r="3.5"/><path d="M8,34 L20,44 Q32,50 44,44 L56,36"/></g></svg>`,
+                rdl: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><line x1="30" y1="36" x2="30" y2="54"/><g class="anim-rdl"><circle cx="30" cy="16" r="4"/><line x1="30" y1="20" x2="30" y2="36"/><line x1="30" y1="26" x2="30" y2="42"/><circle class="svg-accent" cx="30" cy="44" r="3"/></g></svg>`,
+                abwheel: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><line x1="12" y1="52" x2="20" y2="52"/><g class="anim-abwheel"><line x1="18" y1="50" x2="34" y2="34"/><circle cx="36" cy="30" r="3.5"/><line x1="34" y1="34" x2="40" y2="50"/><circle class="svg-accent" cx="40" cy="51" r="3"/></g></svg>`,
+                hopstick: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><g class="anim-hopstick"><circle cx="30" cy="18" r="4"/><line x1="30" y1="22" x2="30" y2="38"/><line x1="30" y1="28" x2="40" y2="24"/><line x1="30" y1="38" x2="30" y2="54"/><line x1="30" y1="38" x2="22" y2="46"/></g></svg>`,
+                swing: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="28" cy="16" r="4"/><line x1="28" y1="20" x2="28" y2="36"/><line x1="28" y1="36" x2="22" y2="54"/><line x1="28" y1="36" x2="34" y2="54"/><g class="anim-swing"><line x1="28" y1="24" x2="44" y2="34"/><circle class="svg-accent" cx="46" cy="36" r="3.5"/></g></svg>`,
+                slam: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><circle cx="26" cy="18" r="4"/><line x1="26" y1="22" x2="26" y2="38"/><line x1="26" y1="38" x2="20" y2="54"/><line x1="26" y1="38" x2="32" y2="54"/><g class="anim-slam"><circle class="svg-accent" cx="42" cy="32" r="5"/></g></svg>`,
+                pushup: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="54" x2="58" y2="54"/><g class="anim-pushup"><circle cx="48" cy="34" r="3.5"/><line x1="12" y1="48" x2="44" y2="38"/><line x1="42" y1="39" x2="42" y2="52"/></g></svg>`,
+                carry: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="8" y1="56" x2="56" y2="56"/><g class="anim-carry"><circle cx="32" cy="14" r="4"/><line x1="32" y1="18" x2="32" y2="36"/><line x1="32" y1="24" x2="24" y2="38"/><line x1="32" y1="24" x2="40" y2="36"/><circle class="svg-accent" cx="24" cy="41" r="3.5"/><line x1="32" y1="36" x2="28" y2="54"/><line x1="32" y1="36" x2="36" y2="54"/></g></svg>`,
+                hipthrust: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><rect class="svg-equip" x="8" y="38" width="14" height="18" rx="2"/><g class="anim-hipthrust"><circle cx="18" cy="32" r="3.5"/><line x1="22" y1="36" x2="38" y2="36"/><circle class="svg-accent" cx="36" cy="34" r="3"/><line x1="38" y1="36" x2="46" y2="54"/></g></svg>`,
+                rotthrow: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><line class="svg-equip" x1="56" y1="10" x2="56" y2="56"/><circle cx="24" cy="18" r="4"/><line x1="24" y1="22" x2="24" y2="38"/><line x1="24" y1="38" x2="18" y2="54"/><line x1="24" y1="38" x2="30" y2="54"/><g class="anim-rotthrow"><circle class="svg-accent" cx="36" cy="28" r="4.5"/></g></svg>`,
+                skater: `<svg viewBox="0 0 64 64"><line class="svg-ground" x1="6" y1="56" x2="58" y2="56"/><g class="anim-skater"><circle cx="32" cy="18" r="4"/><line x1="32" y1="22" x2="32" y2="38"/><line x1="32" y1="26" x2="22" y2="32"/><line x1="32" y1="26" x2="42" y2="24"/><line x1="32" y1="38" x2="32" y2="54"/><line x1="32" y1="38" x2="22" y2="46"/></g></svg>`
             };
-            return svgs[type] || svgs.jump;
+            return icons[type] || icons.jump;
         }
 
         // ==========================================
-        // 2. DATI COMPLETI SCHEDA PALLAVOLO (6 GIORNI)
+        // 2. PIANO DI ALLENAMENTO (6 GIORNI • 36 ESERCIZI)
         // ==========================================
         const WORKOUT_PLAN = [
             {
                 id: 'lun',
                 short: 'LUN',
-                badge: '⚡ Intenso',
-                badgeColor: 'text-mfs-green bg-mfs-green/10 border-mfs-green/30',
-                title: 'Lunedì — Gambe & Transizione Rincorsa-Salto',
-                subtitle: 'Forza relativa, frenata eccentrica e spinta verticale esplosiva • ~50-55 min',
-                note: null,
+                badge: '⚡ INTENSO • 55-60 min',
+                badgeColor: 'bg-mfs-green/15 text-mfs-green border-mfs-green/40',
+                title: 'Lunedì — Forza Gambe & Transizione Rincorsa-Salto',
+                subtitle: 'Forza relativa, frenata eccentrica e spinta verticale per riprogettare il corpo in elevazione.',
+                note: '',
                 exercises: [
                     {
                         id: 'lun_1',
                         name: 'Pogo Jumps (piedi nudi o scarpe piatte)',
-                        sets: 3,
-                        reps: '12',
-                        rest: 60,
-                        anim: 'jump',
-                        unit: 'cm/liv',
-                        progression: "Aumenta l'altezza del rimbalzo mantenendo il tempo di contatto al suolo minimo (<0.2s); dalla Sett. 5 passa a 3 x 15 o Pogo monopodalici leggeri.",
-                        desc: "Rimbalza sull'avampiede tenendo le ginocchia quasi tese e le caviglie rigide come molle. Punta le dita verso l'alto in volo. Transfer: aumenta l'aderenza e la reattività elastica del piede nello stacco."
+                        sets: 3, reps: '12 reps', rest: 60, unit: 'alt/rpe', anim: 'jump',
+                        progression: 'Mantieni tempo di contatto al suolo minimo; aumenta l\'altezza del rimbalzo mantenendo le caviglie rigide.',
+                        desc: 'Rimbalzi rapidi sul posto usando solo caviglie e polpacci (ginocchia quasi estese). Migliora l\'aderenza al suolo e la reattività elastica del piede.'
                     },
                     {
                         id: 'lun_2',
                         name: 'Trap Bar Deadlift o Back Squat (fermo 2" in buca)',
-                        sets: 4,
-                        reps: '5 (RPE 8)',
-                        rest: 150,
-                        anim: 'squat',
-                        unit: 'kg',
-                        progression: 'Sovraccarico lineare: +2,5 kg ogni settimana finché il fermo di 2" resta pulito e la risalita esplosiva.',
-                        desc: "Scendi controllato, blocca il movimento per 2 secondi pieni nel punto più basso senza rilassare il core, poi spingi via il pavimento con massima intenzione esplosiva. Transfer: elimina la dispersione di forza quando ti abbassi in rincorsa prima di elevarti."
+                        sets: 4, reps: '5 reps', rest: 150, unit: 'kg', anim: 'squat',
+                        progression: 'Aggiungi +2,5 / +5 kg ogni settimana mantenendo il fermo netto di 2" e la risalita esplosiva (RPE 8).',
+                        desc: 'Scendi controllato, ferma 2 secondi pieni nel punto basso senza perdere tensione del core, poi spingi esplosivo verso l\'alto. Insegna a riprogettare la spinta da fermo.'
                     },
                     {
                         id: 'lun_3',
                         name: 'Bulgarian Split Squat (manubri)',
-                        sets: 3,
-                        reps: '8-10 / gamba',
-                        rest: 90,
-                        anim: 'lunge',
-                        unit: 'kg',
-                        progression: 'Doppia progressione: parti da 3x8, arriva a 3x10 con controllo, poi aumenta +2 kg per manubrio e torna a 3x8.',
-                        desc: "Piede posteriore su panca, busto leggermente inclinato in avanti per reclutare bene il gluteo. Spingi forte su tutto il piede d'appoggio (alluce, mignolo, tallone ben saldi). Transfer: forza unilaterale e stabilità dell'anca negli appoggi."
+                        sets: 3, reps: '8 / lato', rest: 90, unit: 'kg', anim: 'lunge',
+                        progression: 'Aumenta +1 / +2 kg per manubrio appena completi 3×8 pulite su entrambe le gambe.',
+                        desc: 'Piede posteriore su panca, busto leggermente inclinato in avanti, scendi fino a sfiorare il pavimento col ginocchio. Forza unilaterale e stabilità del bacino.'
                     },
                     {
                         id: 'lun_4',
-                        name: 'Depth Drop (caduta da box 30-40 cm con stop)',
-                        sets: 3,
-                        reps: '5',
-                        rest: 90,
-                        anim: 'drop',
-                        unit: 'cm',
-                        progression: "Aumenta l'altezza del box di 5-10 cm ogni 2 settimane solo se l'atterraggio è silenzioso e senza cedimento delle ginocchia verso l'interno.",
-                        desc: 'Scendi dal box (non saltare in alto) e atterra in posizione atletica di mezzo squat "congelando" il corpo per 2 secondi. Assorbi l\'impatto silenziosamente. Transfer: insegna al corpo a frenare la rincorsa e trasformarla in elevazione.'
+                        name: 'Depth Drop (box 30-40 cm, atterraggio congelato)',
+                        sets: 3, reps: '5 reps', rest: 90, unit: 'cm', anim: 'drop',
+                        progression: 'Parti da 30 cm; sali a 40 cm solo quando l\'atterraggio è completamente silenzioso e fermo per 2".',
+                        desc: 'Fai un passo fuori dal box (senza saltare) e atterra morbido in posizione atletica di mezzo squat, bloccando ginocchia e tronco. Allena la frenata della rincorsa.'
                     },
                     {
                         id: 'lun_5',
-                        name: 'Calf Raise Monopodalico su gradino (eccentrica 3")',
-                        sets: 3,
-                        reps: '12 / lato',
-                        rest: 45,
-                        anim: 'calf',
-                        unit: 'kg',
-                        progression: 'Raggiunte 3x12 fluide, aggiungi un manubrio in mano (+2/4 kg) e mantieni 3" netti in discesa.',
-                        desc: "Sali esplosivo sulla punta dell'alluce, tieni 1\" in alto e scendi lentamente in 3 secondi fino al massimo allungamento. Transfer: forza del tendine d'Achille e spinta finale dei piedi."
+                        name: 'Calf Raise monopodalico su gradino (ecc. 3")',
+                        sets: 3, reps: '12 / lato', rest: 45, unit: 'kg', anim: 'calf',
+                        progression: 'Sovraccarica con manubrio in mano (+2 kg a settimana) rispettando sempre 3" di discesa.',
+                        desc: 'Sali al massimo sull\'avampiede con pausa 1" in alto e scendi lentamente in 3 secondi. Rinforza tendine d\'Achille e spinta finale del piede.'
                     },
                     {
                         id: 'lun_6',
-                        name: 'Nordic Hamstring Curl (o Leg Curl eccentrica 3")',
-                        sets: 3,
-                        reps: '8',
-                        rest: 90,
-                        anim: 'nordic',
-                        unit: 'kg/liv',
-                        progression: 'Aumenta il controllo nella discesa fino a sfiorare il pavimento (o +2,5/5 kg alla Leg Curl mantenendo 3" di eccentrica).',
-                        desc: 'Controlla la discesa in 3 secondi tenendo bacino esteso e glutei attivi, poi risali. Transfer: frenata eccentrica potente e protezione del ginocchio negli atterraggi.'
+                        name: 'Nordic Hamstring Curl (eccentrica controllata)',
+                        sets: 3, reps: '6 reps', rest: 90, unit: 'sec/rpe', anim: 'nordic',
+                        progression: 'Allunga la fase di discesa fino a 4-5 secondi prima di poggiare le mani e risalire.',
+                        desc: 'Caviglie bloccate, scendi lentamente in avanti mantenendo anche estese e glutei contratti. Blindatura dei femorali per atterraggi e scatti.'
                     },
                     {
                         id: 'lun_7',
                         name: 'Box Jump da fermo (atterraggio morbido)',
-                        sets: 4,
-                        reps: '4',
-                        rest: 90,
-                        anim: 'boxjump',
-                        unit: 'cm',
-                        progression: 'Aumenta l\'altezza del box di 5 cm quando tutti i 4x4 atterraggi sono silenziosi e in posizione alta; scendi sempre camminando.',
-                        desc: "Caricamento rapido delle braccia all'indietro e salto esplosivo sul box atterrando silenzioso; scendi camminando. Transfer: trasferimento diretto della forza gambe in elevazione verticale pura."
+                        sets: 3, reps: '5 reps', rest: 90, unit: 'cm', anim: 'boxjump',
+                        progression: 'Aumenta l\'altezza del box solo se atterri in posizione alta e silenziosa, senza accasciarti.',
+                        desc: 'Carica le braccia all\'indietro, slanciale con forza verso l\'alto ed esplodi sul box. Scendi sempre un passo alla volta (mai saltando giù).'
                     }
                 ]
             },
             {
                 id: 'mar',
                 short: 'MAR',
-                badge: '🛡️ Normale',
-                badgeColor: 'text-blue-400 bg-blue-400/10 border-blue-400/30',
+                badge: '🛡️ NORMALE • 40-45 min',
+                badgeColor: 'bg-blue-500/15 text-blue-400 border-blue-500/40',
                 title: 'Martedì — Core Compatto, Piedi & Mobilità Braccia',
-                subtitle: 'Recupero attivo, aderenza al suolo, stabilità anti-rotazione e spalle • ~35-40 min',
-                note: null,
+                subtitle: 'Recupero attivo neurale: arco plantare, tenuta addominale anti-rotazione e sblocco spalle.',
+                note: '',
                 exercises: [
                     {
                         id: 'mar_1',
                         name: 'Short Foot + Equilibrio Monopodalico',
-                        sets: 3,
-                        reps: '30" / piede',
-                        rest: 30,
-                        anim: 'balance',
-                        unit: 'liv',
-                        progression: "Sett. 1-2 occhi aperti su pavimento; Sett. 3-4 occhi chiusi; Sett. 5-8 su cuscino instabile o muovendo l'altra gamba.",
-                        desc: "A piedi nudi, accorcia il piede sollevando l'arco plantare senza arricciare le dita, premendo bene la base dell'alluce a terra. Mantieni il bacino in linea. Transfer: aderenza attiva al suolo."
+                        sets: 3, reps: '30" / piede', rest: 30, unit: 'livello', anim: 'balance',
+                        progression: 'Sett. 1 occhi aperti → Sett. 2 testa mobile → Sett. 3-4 occhi chiusi o su tavoletta instabile.',
+                        desc: 'A piedi nudi, attiva l\'arco plantare "accorciando" il piede senza arricciare le dita. Massimizza l\'aderenza al pavimento e la stabilità della caviglia.'
                     },
                     {
                         id: 'mar_2',
-                        name: 'Dead Bug con Resistenza (elastico o fitball)',
-                        sets: 4,
-                        reps: '8-10 / lato',
-                        rest: 45,
-                        anim: 'deadbug',
-                        unit: 'elast.',
-                        progression: "Aumenta la tensione dell'elastico o aggiungi 2\" di fermo in massima estensione ogni 2 settimane.",
-                        desc: "Schiena completamente schiacciata a terra (zero spazio sotto la zona lombare). Espira forte mentre distendi braccio e gamba opposti. Transfer: compatta l'addome ed elimina l'antiversione del bacino."
+                        name: 'Dead Bug con resistenza (elastico/fitball)',
+                        sets: 4, reps: '10 lenti', rest: 45, unit: 'elastico', anim: 'deadbug',
+                        progression: 'Aumenta la tensione dell\'elastico o rallenta l\'estensione a 3" mantenendo la zona lombare incollata a terra.',
+                        desc: 'Schiaccia la bassa schiena al pavimento, estendi braccio e gamba opposti espirando a fondo. Compatta l\'addome ed elimina l\'antiversione del bacino.'
                     },
                     {
                         id: 'mar_3',
-                        name: 'Pallof Press al cavo (fermo 2")',
-                        sets: 3,
-                        reps: '10-12 / lato',
-                        rest: 45,
-                        anim: 'pallof',
-                        unit: 'kg',
-                        progression: 'Raggiunte 3x12 senza ruotare il busto, aumenta di 1 tacca (2,5-5 kg) al cavo e riparti da 3x10.',
-                        desc: "Posizionati laterale al cavo, porta le mani al petto e distendi le braccia in avanti resistendo alla trazione laterale. Tieni 2\" in estensione. Transfer: stabilità anti-rotazione in volo durante l'attacco e il salto spin."
+                        name: 'Pallof Press al cavo/elastico (fermo 2")',
+                        sets: 3, reps: '12 / lato', rest: 45, unit: 'kg', anim: 'pallof',
+                        progression: 'Aumenta il carico al cavo di +2,5 kg a settimana senza farti mai ruotare il busto.',
+                        desc: 'Posizione di fianco al cavo, spingi le mani davanti al petto e tieni 2" resistendo alla rotazione. Stabilità del tronco per il volo e la battuta spin.'
                     },
                     {
                         id: 'mar_4',
                         name: 'Shoulder Extension Stretch + Band Pull-Apart',
-                        sets: 3,
-                        reps: '15',
-                        rest: 30,
-                        anim: 'band',
-                        unit: 'elast.',
-                        progression: 'Passa a un elastico di resistenza superiore o impugnatura leggermente più stretta mantenendo le spalle basse.',
-                        desc: "Apertura delle braccia con elastico tenendo le scapole basse e mobili, abbinata a mobilità in estensione posteriore. Transfer: sblocca il carico delle braccia all'indietro durante il salto."
+                        sets: 3, reps: '15 reps', rest: 30, unit: 'elastico', anim: 'band',
+                        progression: 'Usa un elastico progressivamente più duro mantenendo le scapole depresse.',
+                        desc: 'Apri l\'elastico portando le scapole vicine a braccia tese. Sblocca e rinforza il caricamento delle braccia all\'indietro prima dello stacco.'
                     },
                     {
                         id: 'mar_5',
                         name: 'Tibialis Raise al muro',
-                        sets: 3,
-                        reps: '15',
-                        rest: 45,
-                        anim: 'tibialis',
-                        unit: 'liv',
-                        progression: 'Allontana gradualmente i talloni dal muro di 5-10 cm ogni settimana per aumentare la leva e il bruciore tibiale.',
-                        desc: 'Schiena appoggiata al muro, talloni avanti, solleva le punte dei piedi verso le tibie con controllo. Transfer: stabilità della caviglia, contatto al suolo e prevenzione sovraccarichi.'
+                        sets: 3, reps: '15 reps', rest: 45, unit: 'cm piedi', anim: 'tibialis',
+                        progression: 'Allontana i talloni di +5 cm dal muro ogni settimana per aumentare la leva.',
+                        desc: 'Schiena appoggiata al muro, gambe tese, solleva al massimo le punte dei piedi verso le tibie. Protegge ginocchia e caviglie dagli impatti dei salti.'
                     },
                     {
                         id: 'mar_6',
-                        name: 'Side Plank con Abduzione Anca (o statico)',
-                        sets: 3,
-                        reps: '30" / lato',
-                        rest: 45,
-                        anim: 'sideplank',
-                        unit: 'sec',
-                        progression: 'Sett. 1-2 statico pulito 30"; Sett. 3-4 aggiungi 8-10 abduzioni lente della gamba superiore mantenendo il bacino alto.',
-                        desc: 'Corpo perfettamente allineato sul fianco, bacino alto, attiva obliqui e gluteo medio. Transfer: compattezza laterale del tronco in aria.'
+                        name: 'Side Plank con Abduzione Anca',
+                        sets: 3, reps: '10 / lato', rest: 45, unit: 'reps/kg', anim: 'sideplank',
+                        progression: 'Aggiungi una mini-band sopra le ginocchia dalla settimana 2.',
+                        desc: 'In appoggio sull\'avambraccio con corpo allineato, solleva controllato la gamba superiore. Rinforza medio gluteo e catena laterale per la stabilità in atterraggio.'
                     }
                 ]
             },
             {
                 id: 'mer',
                 short: 'MER',
-                badge: '⚡ Intenso',
-                badgeColor: 'text-mfs-green bg-mfs-green/10 border-mfs-green/30',
+                badge: '⚡ INTENSO • 55 min',
+                badgeColor: 'bg-mfs-green/15 text-mfs-green border-mfs-green/40',
                 title: 'Mercoledì — Upper Unilaterale & Riequilibrio Braccio Sx',
-                subtitle: 'Forza di spinta e tirata, stabilità spalla e azzeramento asimmetrie • ~50 min',
-                note: 'REGOLA TASSATIVA: Inizia SEMPRE ogni esercizio unilaterale con il BRACCIO SINISTRO. Il destro esegue esattamente lo stesso carico e le stesse ripetizioni.',
+                subtitle: 'Potenza parte superiore, stabilità scapolare e azzeramento dello scompenso sinistro/destro.',
+                note: 'REGOLA TASSATIVA: su tutti gli esercizi unilaterali inizia SEMPRE dal braccio sinistro. Il destro deve fare esattamente lo stesso carico e le stesse ripetizioni del sinistro.',
                 exercises: [
                     {
                         id: 'mer_1',
                         name: 'Single-Arm Dumbbell Bench Press',
-                        sets: 4,
-                        reps: '8-10 / lato',
-                        rest: 90,
-                        anim: 'bench',
-                        unit: 'kg',
-                        progression: 'Doppia progressione guidata dal braccio sinistro: quando il Sx chiude 4x10 pulite, +2 kg al manubrio e riparti da 4x8.',
-                        desc: "Spingi un solo manubrio su panca piana tenendo l'altro braccio teso verso l'alto o sul fianco. Contrai glutei e addome per non ruotare il busto. Transfer: riequilibra la spinta e allena il core anti-rotazionale."
+                        sets: 4, reps: '8 / lato', rest: 90, unit: 'kg', anim: 'bench',
+                        progression: 'Sali di +2 kg sul manubrio quando il braccio sinistro chiude 4×8 pulite.',
+                        desc: 'Su panca piana con un solo manubrio, attiva addome e glutei per impedire al busto di ruotare. Spinta asimmetrica + core anti-rotazione.'
                     },
                     {
                         id: 'mer_2',
-                        name: 'Single-Arm Dumbbell Row (Rematore 1 braccio)',
-                        sets: 4,
-                        reps: '8-10 / lato',
-                        rest: 90,
-                        anim: 'row',
-                        unit: 'kg',
-                        progression: 'Guidata dal braccio sinistro: raggiunte 4x10 senza strappi di schiena, +2 kg e torna a 4x8.',
-                        desc: "Appoggiati alla panca, schiena piatta, porta il manubrio verso l'anca (non verso la spalla) guidando col gomito. Transfer: potenzia il dorsale per un caricamento esplosivo delle braccia all'indietro."
+                        name: 'Single-Arm Dumbbell Row (rematore)',
+                        sets: 4, reps: '8 / lato', rest: 90, unit: 'kg', anim: 'row',
+                        progression: 'Aumenta +2 kg appena il braccio sinistro controlla bene il fermo di 1" in chiusura.',
+                        desc: 'Tira il manubrio verso l\'anca mantenendo la schiena piatta. Costruisce la forza di tirata necessaria per il carico esplosivo delle braccia.'
                     },
                     {
                         id: 'mer_3',
-                        name: 'Half-Kneeling Landmine Press (o Military 1 braccio)',
-                        sets: 3,
-                        reps: '8-10 / lato',
-                        rest: 60,
-                        anim: 'press',
-                        unit: 'kg',
-                        progression: 'Guidata dal braccio sinistro: chiuse 3x10 controllate, +2,5 kg sul bilanciere/manubrio e torna a 3x8.',
-                        desc: "In ginocchio su una gamba (ginocchio a terra dallo stesso lato del braccio che spinge), addome contratto, spingi verso l'alto senza inarcare i lombari. Transfer: forza overhead sicura per la spalla."
+                        name: 'Half-Kneeling Landmine Press',
+                        sets: 3, reps: '10 / lato', rest: 60, unit: 'kg', anim: 'press',
+                        progression: 'Aggiungi +2,5 kg sul bilanciere ogni settimana mantenendo il busto perfettamente verticale.',
+                        desc: 'In ginocchio (ginocchio a terra dal lato che spinge), spingi il bilanciere in diagonale alta. Forza overhead sicura per la spalla del pallavolista.'
                     },
                     {
                         id: 'mer_4',
-                        name: 'Trazioni alla Sbarra (o Lat Machine presa neutra)',
-                        sets: 3,
-                        reps: '6-8',
-                        rest: 90,
-                        anim: 'pullup',
-                        unit: 'kg',
-                        progression: 'Quando raggiungi 3x8 pulite a corpo libero, aggiungi zavorra (+2,5 kg) con cintura/manubrio tra i piedi e riparti da 3x6.',
-                        desc: "Tira il petto verso la sbarra deprimendo le scapole, discesa controllata in 2 secondi. Transfer: forza relativa dell'upper body."
+                        name: 'Trazioni alla sbarra (o Lat Machine neutra)',
+                        sets: 3, reps: '8 reps', rest: 90, unit: 'kg', anim: 'pullup',
+                        progression: 'Aggiungi zavorra (+2,5 kg) o +1 rep a settimana mantenendo il petto verso la sbarra.',
+                        desc: 'Presa neutra (palmi che si guardano), tira portando i gomiti verso i fianchi. Forza generale del dorso e frustata del braccio in battuta.'
                     },
                     {
                         id: 'mer_5',
-                        name: 'External Rotation al cavo/elastico (gomito 90°)',
-                        sets: 3,
-                        reps: '15 / lato',
-                        rest: 45,
-                        anim: 'band',
-                        unit: 'kg',
-                        progression: 'Aumenta il carico solo di 1-2 kg quando chiudi 3x15 con esecuzione impeccabile e senza compensi.',
-                        desc: "Gomito fermo al fianco, extraruota l'avambraccio lentamente. Transfer: prevenzione cuffia dei rotatori per il servizio salto spin."
+                        name: 'External Rotation al cavo/elastico (90°)',
+                        sets: 3, reps: '15 / lato', rest: 45, unit: 'kg', anim: 'extrot',
+                        progression: 'Incrementa lentamente il carico solo con movimento fluido e gomito bloccato al fianco.',
+                        desc: 'Ruota l\'avambraccio verso l\'esterno tenendo il gomito fermo a 90°. Prevenzione essenziale della cuffia dei rotatori per il servizio salto spin.'
                     },
                     {
                         id: 'mer_6',
-                        name: 'Single-Arm Cable Pullover',
-                        sets: 3,
-                        reps: '12 / lato',
-                        rest: 60,
-                        anim: 'pullover',
-                        unit: 'kg',
-                        progression: 'Guidata dal braccio sinistro: chiuse 3x12 senza inarcare i lombari, aumenta 1 tacca al cavo (+2,5 kg).',
-                        desc: "Al cavo alto, braccio quasi teso, tira verso il fianco mantenendo il core bloccato. Transfer: allena il caricamento delle braccia all'indietro e la frustata del dorsale nella battuta."
+                        name: 'Single-Arm Cable Pullover (braccio teso)',
+                        sets: 3, reps: '12 / lato', rest: 60, unit: 'kg', anim: 'pullover',
+                        progression: 'Parti sempre dal braccio sinistro; sali di +2,5 kg quando tutte le serie sono fluide.',
+                        desc: 'Cavo alto, porta il braccio teso dall\'alto verso la coscia attivando gran dorsale e core. Riproduce l\'accelerazione del braccio in attacco e battuta.'
                     },
                     {
                         id: 'mer_7',
-                        name: 'Face Pull al cavo con corda (fermo 1")',
-                        sets: 3,
-                        reps: '15',
-                        rest: 45,
-                        anim: 'facepull',
-                        unit: 'kg',
-                        progression: 'Aumenta +2,5 kg quando riesci a mantenere il fermo di 1" in extrarotazione su tutte le 15 ripetizioni.',
-                        desc: 'Tira la corda verso la fronte extraruotando i polsi e stringendo le scapole per 1 secondo. Transfer: bilanciamento spalle e postura solida nel colpo sopra la testa.'
+                        name: 'Face Pull al cavo con corda',
+                        sets: 3, reps: '15 reps', rest: 45, unit: 'kg', anim: 'facepull',
+                        progression: 'Aumenta il carico mantenendo 1" di fermo con i polsi allineati alle orecchie.',
+                        desc: 'Tira la corda verso la fronte aprendo i gomiti e ruotando esternamente le spalle. Equilibrio posturale e salute della spalla.'
                     }
                 ]
             },
             {
                 id: 'gio',
                 short: 'GIO',
-                badge: '🛡️ Normale',
-                badgeColor: 'text-blue-400 bg-blue-400/10 border-blue-400/30',
-                title: 'Giovedì — Volo, Raccoglimento Gambe & Reattività 1-3 m',
-                subtitle: 'Controllo in aria, core dinamico e spostamenti rapidi nello stretto • ~35-40 min',
-                note: null,
+                badge: '🛡️ NORMALE • 40-45 min',
+                badgeColor: 'bg-blue-500/15 text-blue-400 border-blue-500/40',
+                title: 'Giovedì — Volo, Raccoglimento Gambe & Reattività 1-3m',
+                subtitle: 'Controllo del corpo in aria, chiusura addominale in volo e cambi di direzione nello stretto.',
+                note: '',
                 exercises: [
                     {
                         id: 'gio_1',
-                        name: 'Scatti & Spostamenti Reattivi su 2-3 Metri',
-                        sets: 5,
-                        reps: '15"',
-                        rest: 60,
-                        anim: 'sprint',
-                        unit: 'liv',
-                        progression: 'Riduci il tempo di arresto e ripartenza; dalla Sett. 4 aggiungi un segnale visivo/sonoro o tocco a terra con cambio direzione immediato.',
-                        desc: 'Posizione bassa, passi laterali rapidissimi (lateral shuffle) o scatto frontale su 2-3 metri con frenata secca sul piede esterno e ripartenza immediata. Transfer: difesa e rincorsa nello stretto (1-3m).'
+                        name: 'Scatti / Spostamenti Reattivi su 2-3 m',
+                        sets: 5, reps: '15" work', rest: 60, unit: 'tocchi', anim: 'sprint',
+                        progression: 'Conta i cambi di direzione netti in 15" e batti il tuo record settimana dopo settimana.',
+                        desc: 'Lateral shuffle rapido tra due coni a 2-3 metri con stop secco sul piede esterno e baricentro basso. Esplosività negli spostamenti brevi in campo.'
                     },
                     {
                         id: 'gio_2',
-                        name: 'Hanging Knee/Leg Raises alla sbarra',
-                        sets: 4,
-                        reps: '8-12',
-                        rest: 60,
-                        anim: 'hanging',
-                        unit: 'kg/liv',
-                        progression: 'Sett. 1-3 ginocchia al petto (fino a 4x12); Sett. 4-6 gambe semi-tese; Sett. 7-8 gambe tese o piccola zavorra (1-2 kg) tra i piedi.',
-                        desc: 'Appeso alla sbarra, blocca ogni oscillazione. Porta le ginocchia/piedi in alto ruotando attivamente il bacino verso lo sterno (retroversione). Transfer: allena esattamente il raccoglimento delle gambe in volo.'
+                        name: 'Hanging Knee/Leg Raises (alla sbarra)',
+                        sets: 4, reps: '10 reps', rest: 60, unit: 'livello', anim: 'hangleg',
+                        progression: 'Sett. 1-2 ginocchia al petto senza dondolare → Sett. 3-4 gambe tese o cavigliera leggera.',
+                        desc: 'Appeso alla sbarra, porta le ginocchia al petto arrotolando il bacino e frena la discesa. Allena esattamente il raccoglimento delle gambe in volo.'
                     },
                     {
                         id: 'gio_3',
                         name: 'Hollow Body Hold',
-                        sets: 4,
-                        reps: '25-40"',
-                        rest: 45,
-                        anim: 'hollow',
-                        unit: 'sec',
-                        progression: 'Aggiungi +5 secondi ogni settimana; raggiunti 4x40" puliti, porta le braccia completamente tese dietro la testa o tieni un disco da 2,5 kg.',
-                        desc: 'Supino, schiena lombare incollata a terra, spalle sollevate, gambe tese e basse. Respira corto mantenendo la pancia dura. Transfer: la postura esatta per restare un blocco compatto in aria.'
+                        sets: 4, reps: '30" hold', rest: 45, unit: 'sec', anim: 'hollow',
+                        progression: 'Aumenta di +5" a settimana fino a 45" con braccia completamente distese oltre la testa.',
+                        desc: 'Lombari schiacciati a terra, spalle e gambe sollevate a "barchetta". È la postura chiave per restare rigidi e stabili in aria.'
                     },
                     {
                         id: 'gio_4',
-                        name: 'Single-Leg RDL (manubrio leggero)',
-                        sets: 3,
-                        reps: '10 / lato',
-                        rest: 45,
-                        anim: 'rdl',
-                        unit: 'kg',
-                        progression: 'Raggiunte 3x10 in perfetto equilibrio, aumenta +2 kg al manubrio/kettlebell.',
-                        desc: 'Stacco rumeno su una gamba mantenendo il bacino parallelo al suolo. Transfer: equilibrio dinamico e catena posteriore.'
+                        name: 'Single-Leg RDL (stacco rumeno 1 gamba)',
+                        sets: 3, reps: '10 / lato', rest: 45, unit: 'kg', anim: 'rdl',
+                        progression: 'Aumenta +2 kg sul manubrio mantenendo il bacino parallelo al pavimento.',
+                        desc: 'In equilibrio su una gamba, fletti l\'anca portando l\'altra gamba dietro a formare una T. Equilibrio dinamico e stabilità di caviglia e anca.'
                     },
                     {
                         id: 'gio_5',
-                        name: 'Ab Wheel Rollout (o Plank Walkout)',
-                        sets: 3,
-                        reps: '10',
-                        rest: 60,
-                        anim: 'abwheel',
-                        unit: 'liv',
-                        progression: 'Aumenta gradualmente l\'escursione in avanti mantenendo la retroversione del bacino senza mai cedere con i lombari.',
-                        desc: 'Distendi il corpo in avanti con la ruota addominale senza mai cedere con la zona lombare, poi rientra. Transfer: forza anti-estensione per restare compatto nel caricamento aereo.'
+                        name: 'Ab Wheel Rollout (ruota addominali)',
+                        sets: 3, reps: '10 reps', rest: 60, unit: 'reps', anim: 'abwheel',
+                        progression: 'Aumenta l\'escursione in avanti settimana dopo settimana senza mai inarcare la schiena.',
+                        desc: 'In ginocchio, glutei contratti e addome chiuso, scivola in avanti con la ruota e rientra di puro core. Forza anti-estensione per l\'arco di attacco.'
                     },
                     {
                         id: 'gio_6',
-                        name: 'Single-Leg Hop & Stick (blocco 2")',
-                        sets: 3,
-                        reps: '6 / lato',
-                        rest: 60,
-                        anim: 'hopstick',
-                        unit: 'cm',
-                        progression: 'Aumenta la distanza del balzo (in cm) o passa a direzione diagonale solo se il blocco di 2" è immobile.',
-                        desc: 'Piccoli balzi in avanti/diagonale su una gamba atterrando in perfetto equilibrio per 2 secondi. Transfer: stabilità di caviglia, aderenza e reattività sui 1-2 metri.'
+                        name: 'Single-Leg Hop & Stick (balzo 1 gamba + stop)',
+                        sets: 3, reps: '6 / lato', rest: 60, unit: 'cm', anim: 'hopstick',
+                        progression: 'Aumenta la lunghezza del balzo mantenendo il blocco finale immobile per 2 secondi.',
+                        desc: 'Stacca su una gamba in avanti e atterra sulla stessa congelando subito ginocchio e caviglia. Aderenza, stabilità e prevenzione infortuni.'
                     }
                 ]
             },
             {
                 id: 'ven',
                 short: 'VEN',
-                badge: '⚡ Intenso',
-                badgeColor: 'text-mfs-green bg-mfs-green/10 border-mfs-green/30',
-                title: 'Venerdì — Esplosività & Catena Posteriore',
-                subtitle: 'Estensione dell\'anca, frustata salto spin e core asimmetrico • ~50 min',
-                note: null,
+                badge: '⚡ INTENSO • 55-60 min',
+                badgeColor: 'bg-mfs-green/15 text-mfs-green border-mfs-green/40',
+                title: 'Venerdì — Esplosività, Catena Posteriore & Battuta Spin',
+                subtitle: 'Estensione violenta dell\'anca, frustata del tronco per il servizio spin e core sotto carico.',
+                note: '',
                 exercises: [
                     {
                         id: 'ven_1',
-                        name: 'Kettlebell Swing Esplosivo (o Broad Jump)',
-                        sets: 4,
-                        reps: '6',
-                        rest: 90,
-                        anim: 'swing',
-                        unit: 'kg/cm',
-                        progression: "Aumenta il peso del kettlebell (+4 kg) ogni 2-3 settimane mantenendo la massima velocità di estensione dell'anca (o aumenta la distanza del salto in cm).",
-                        desc: "Non fare squat: carica indietro i fianchi (hip hinge) e spara violentemente il bacino in avanti contraendo glutei e addome al top. Transfer: estensione esplosiva dell'anca + swing aggressivo delle braccia."
+                        name: 'Kettlebell Swing (esplosivo) o Broad Jump',
+                        sets: 4, reps: '6 reps', rest: 90, unit: 'kg/cm', anim: 'swing',
+                        progression: 'Sali di carico sul KB (+4 kg) o misura e batti la distanza in cm del Broad Jump.',
+                        desc: 'Estensione esplosiva delle anche guidata dai glutei con swing aggressivo delle braccia. Massima potenza orizzontale e verticale.'
                     },
                     {
                         id: 'ven_2',
-                        name: 'Romanian Deadlift (Bilanciere)',
-                        sets: 4,
-                        reps: '6-8 (RPE 8)',
-                        rest: 120,
-                        anim: 'rdl',
-                        unit: 'kg',
-                        progression: 'Doppia progressione: parti da 4x6, arriva a 4x8 con schiena neutra, poi +5 kg sul bilanciere e torna a 4x6.',
-                        desc: 'Bilanciere rasente alle cosce, spingi indietro il bacino fino a sentire massimo allungamento nei femorali, poi risali potente. Transfer: motore posteriore del salto verticale.'
+                        name: 'Romanian Deadlift (bilanciere)',
+                        sets: 4, reps: '6 reps', rest: 120, unit: 'kg', anim: 'rdl',
+                        progression: 'Aumenta +2,5 / +5 kg a settimana mantenendo schiena neutra e chiusura esplosiva.',
+                        desc: 'Porta il bacino indietro con ginocchia morbide fino a sentire tensione sui femorali, poi spingi forte le anche avanti. Motore posteriore del salto.'
                     },
                     {
                         id: 'ven_3',
                         name: 'Medicine Ball Overhead Slam (3-5 kg)',
-                        sets: 4,
-                        reps: '8',
-                        rest: 60,
-                        anim: 'slam',
-                        unit: 'kg',
-                        progression: "Aumenta la violenza d'impatto al suolo ogni settimana; dalla Sett. 5 passa a una palla da 1-2 kg più pesante o aggiungi un piccolo salto in caricamento.",
-                        desc: "Estenditi completamente sulle punte portando la palla sopra la testa, poi chiudi l'addome con una frustata violenta schiantando la palla a terra. Transfer: identico alla frustata del salto spin."
+                        sets: 4, reps: '8 reps', rest: 60, unit: 'kg', anim: 'slam',
+                        progression: 'Aumenta la velocità d\'impatto della palla a terra ad ogni ripetizione (massima intenzione).',
+                        desc: 'Estenditi sulle punte con palla sopra la testa e schiacciala violentemente a terra chiudendo l\'addome. Simula la frustata della battuta salto spin.'
                     },
                     {
                         id: 'ven_4',
-                        name: 'Push-Up Esplosivi (o su rialzo)',
-                        sets: 3,
-                        reps: '5-6',
-                        rest: 90,
-                        anim: 'pushup',
-                        unit: 'liv',
-                        progression: "Aumenta l'altezza dello stacco delle mani dal suolo (o passa da rialzo a pavimento, poi con battito di mani).",
-                        desc: "Scendi controllato e spingi via il pavimento il più veloce possibile staccando le mani. Corpo rigido come una tavola. Transfer: velocità di spinta dell'upper body."
+                        name: 'Push-Up Esplosivi (a terra o su rialzo)',
+                        sets: 3, reps: '6 reps', rest: 90, unit: 'livello', anim: 'pushup',
+                        progression: 'Passa da rialzo a terra, poi stacco netto delle mani mantenendo il corpo rigido.',
+                        desc: 'Discesa controllata e spinta massimale per staccare le mani. Sviluppa reattività e velocità della parte superiore.'
                     },
                     {
                         id: 'ven_5',
-                        name: "Farmer's Walk Asimmetrico (un solo lato)",
-                        sets: 3,
-                        reps: '25m / lato',
-                        rest: 60,
-                        anim: 'carry',
-                        unit: 'kg',
-                        progression: 'Aumenta di +2/4 kg ogni 2 settimane mantenendo le spalle perfettamente orizzontali senza pendere.',
-                        desc: "Cammina spedito tenendo un manubrio pesante in una sola mano senza inclinare il busto. Transfer: core d'acciaio e stabilità del bacino."
+                        name: 'Farmer\'s Walk Asimmetrico (Suitcase Carry)',
+                        sets: 3, reps: '25m / lato', rest: 60, unit: 'kg', anim: 'carry',
+                        progression: 'Aumenta +2 / +4 kg a settimana camminando perfettamente dritto senza inclinarti.',
+                        desc: 'Trasporta un peso pesante in una sola mano tenendo spalle e bacino in bolla. Compattezza laterale del core e stabilità in corsa.'
                     },
                     {
                         id: 'ven_6',
-                        name: 'Hip Thrust Bilanciere (spinta esplosiva)',
-                        sets: 4,
-                        reps: '8',
-                        rest: 90,
-                        anim: 'hipthrust',
-                        unit: 'kg',
-                        progression: 'Sovraccarico lineare: +5 kg ogni settimana mantenendo la spinta esplosiva verso l\'alto e chiusura completa dei glutei.',
-                        desc: "Schiena su panca, spinta esplosiva verso l'alto con chiusura completa dei glutei e discesa controllata. Transfer: massimizza l'estensione dell'anca per il salto verso i 3,30 m."
+                        name: 'Hip Thrust (bilanciere)',
+                        sets: 3, reps: '8 reps', rest: 90, unit: 'kg', anim: 'hipthrust',
+                        progression: 'Aumenta +5 kg a settimana con spinta esplosiva e fermo 1" in chiusura glutei.',
+                        desc: 'Schiena su panca, spingi il bilanciere in alto contraendo forte i glutei senza iperestendere la lombare. Potenza pura d\'estensione d\'anca.'
                     },
                     {
                         id: 'ven_7',
                         name: 'Medicine Ball Rotational Throw al muro',
-                        sets: 3,
-                        reps: '8 / lato',
-                        rest: 60,
-                        anim: 'rotthrow',
-                        unit: 'kg',
-                        progression: 'Aumenta la velocità di rotazione e potenza d\'impatto ogni settimana; passa a una palla +1 kg dalla Sett. 3.',
-                        desc: 'Lancia la palla medica lateralmente contro il muro caricando da piedi, anche e tronco. Transfer: potenza rotazionale del core per la battuta salto spin.'
+                        sets: 3, reps: '8 / lato', rest: 60, unit: 'kg', anim: 'rotthrow',
+                        progression: 'Aumenta la potenza di rotazione delle anche mantenendo il piede posteriore che pivotta.',
+                        desc: 'Di fianco al muro, carica l\'anca posteriore e lancia esplosivamente la palla medica ruotando il tronco. Trasferimento rotazionale per attacco e battuta.'
                     }
                 ]
             },
             {
                 id: 'sab',
                 short: 'SAB',
-                badge: '🔥 Power Express',
-                badgeColor: 'text-orange-400 bg-orange-400/10 border-orange-400/30',
-                title: 'Sabato — Power Express (Salto & Potenza 20\')',
-                subtitle: 'Seduta veloce e piacevole: 3 esercizi puri di salto e reattività, qualità 100% • ~20-25 min',
-                note: null,
+                badge: '🔥 POWER EXPRESS • 20-25 min',
+                badgeColor: 'bg-orange-500/15 text-orange-400 border-orange-500/40',
+                title: 'Sabato — Power Express (Salto Puro & Esplosività)',
+                subtitle: 'Seduta breve, veloce e divertente: solo 3 esercizi alla massima qualità nervosa, mai a cedimento.',
+                note: 'QUALITÀ MASSIMA: se senti calare l\'altezza del salto, chiudi la serie. Recupera sempre bene tra i set.',
                 exercises: [
                     {
                         id: 'sab_1',
-                        name: 'Approach Jump (Rincorsa 2-3 passi + Target alto)',
-                        sets: 5,
-                        reps: '3',
-                        rest: 120,
-                        anim: 'jump',
-                        unit: 'cm',
-                        progression: 'Segna l\'altezza raggiunta (in cm) ogni settimana e punta a battere il record di 1-2 cm; qualità 100%, mai a cedimento.',
-                        desc: "Esegui una rincorsa rapida di 2-3 passi, carica bene le braccia indietro, frena sull'ultimo appoggio e spingi esplosivo verso l'alto toccando un riferimento alto. Transfer: gesto specifico per i 3,30m."
+                        name: 'Approach Jump (rincorsa 2-3 passi + target)',
+                        sets: 5, reps: '3 salti max', rest: 120, unit: 'cm', anim: 'jump',
+                        progression: 'Segna il punto più alto toccato (muro/tabellone/rete) e prova a migliorarlo ogni settimana verso i 3,30m.',
+                        desc: 'Rincorsa reale da pallavolo (ultimi due passi rapidi + blocco), carico violento delle braccia all\'indietro e stacco massimale verso il target.'
                     },
                     {
                         id: 'sab_2',
-                        name: 'Tuck Jumps (Raccoglimento ginocchia al petto)',
-                        sets: 3,
-                        reps: '5',
-                        rest: 90,
-                        anim: 'tuck',
-                        unit: 'liv',
-                        progression: "Concentrati sull'altezza del salto e sulla velocità con cui porti le ginocchia al petto; dalla Sett. 5 riduci il tempo di contatto tra un salto e l'altro.",
-                        desc: 'Salta più in alto possibile richiamando velocemente le ginocchia al petto in volo, poi distendi le gambe per un atterraggio morbido e controllato. Transfer: chiusura compatta in aria.'
+                        name: 'Tuck Jumps (raccoglimento ginocchia in volo)',
+                        sets: 3, reps: '5 reps', rest: 90, unit: 'rpe', anim: 'tuck',
+                        progression: 'Aumenta la rapidità di richiamo delle ginocchia al petto mantenendo atterraggi elastici.',
+                        desc: 'Salta verticalmente portando velocemente le ginocchia al petto nel punto più alto e riapri le gambe prima di toccare terra.'
                     },
                     {
                         id: 'sab_3',
-                        name: 'Plyo Lateral Skater Bounds (con blocco 2")',
-                        sets: 3,
-                        reps: '6 / lato',
-                        rest: 60,
-                        anim: 'skater',
-                        unit: 'cm',
-                        progression: "Aumenta gradualmente l'ampiezza laterale del balzo (in cm) mantenendo il blocco monopodalico immobile per 2 secondi.",
-                        desc: "Balza lateralmente da un piede all'altro spingendo forte di lato e stabilizza completamente l'atterraggio per 2 secondi prima di ripartire. Transfer: reattività laterale ed equilibrio monopodalico."
+                        name: 'Plyo Lateral Skater Bounds (blocco 2")',
+                        sets: 3, reps: '6 / lato', rest: 60, unit: 'cm', anim: 'skater',
+                        progression: 'Aumenta l\'ampiezza del balzo laterale congelando l\'equilibrio per 2" senza poggiare l\'altro piede.',
+                        desc: 'Balzo laterale potente da una gamba all\'altra con atterraggio stabile e bloccato. Potenza laterale ed equilibrio monopodalico.'
                     }
                 ]
             }
         ];
+
+        // ==========================================
+        // 2B. LINK VIDEO TUTORIAL DIRETTI (SELEZIONATI)
+        // ==========================================
+        // Link diretti ai migliori tutorial brevi (15"-60"). Puoi sostituirli quando vuoi con tuoi video YouTube "Non in elenco".
+        const VIDEO_LINKS = {
+            lun_1: 'https://www.youtube.com/watch?v=j0nl5dWuqN4',
+            lun_2: 'https://www.youtube.com/watch?v=v-SrIcAp3vM',
+            lun_3: 'https://www.youtube.com/watch?v=uODWo4YqbT8',
+            lun_4: 'https://www.youtube.com/watch?v=GZLyZCqF8BQ',
+            lun_5: 'https://www.youtube.com/watch?v=ElcvJ0kjt6c',
+            lun_6: 'https://www.youtube.com/watch?v=3-4pKUhkzoQ',
+            lun_7: 'https://www.youtube.com/watch?v=eQqwXl44zNE',
+            mar_1: 'https://www.youtube.com/watch?v=D9qjQWqVIlI',
+            mar_2: 'https://www.youtube.com/watch?v=XEc32ro1ssw',
+            mar_3: 'https://www.youtube.com/watch?v=5aZ0IhJS8O8',
+            mar_4: 'https://www.youtube.com/watch?v=stwYTTPXubo',
+            mar_5: 'https://www.youtube.com/watch?v=VzIcGAgBiaM',
+            mar_6: 'https://www.youtube.com/watch?v=Vm5-dN5dfkE',
+            mer_1: 'https://www.youtube.com/watch?v=d6Ba29xFBnw',
+            mer_2: 'https://www.youtube.com/watch?v=qN54-QNO1eQ',
+            mer_3: 'https://www.youtube.com/watch?v=gH7PDepHNck',
+            mer_4: 'https://www.youtube.com/watch?v=Ai4S1uzMP7A',
+            mer_5: 'https://www.youtube.com/watch?v=PVdgjHqAes8',
+            mer_6: 'https://www.youtube.com/watch?v=32auHIqgEoM',
+            mer_7: 'https://www.youtube.com/watch?v=qEyoBOpvqR4',
+            gio_1: 'https://www.youtube.com/watch?v=iBmvPEWt5og',
+            gio_2: 'https://www.youtube.com/watch?v=2n4UqRIJyk4',
+            gio_3: 'https://www.youtube.com/watch?v=Xk-JcNj6lfY',
+            gio_4: 'https://www.youtube.com/watch?v=lI8-igvsnVQ',
+            gio_5: 'https://www.youtube.com/watch?v=ndc391RFNUM',
+            gio_6: 'https://www.youtube.com/watch?v=3_QHB0B9JyU',
+            ven_1: 'https://www.youtube.com/watch?v=aSYap2yhW8s',
+            ven_2: 'https://www.youtube.com/watch?v=5rIqP63yWFg',
+            ven_3: 'https://www.youtube.com/watch?v=QxYhFwMd1Ks',
+            ven_4: 'https://www.youtube.com/watch?v=Y-uF4F3mQIs',
+            ven_5: 'https://www.youtube.com/watch?v=fdRD8FJ0QWs',
+            ven_6: 'https://www.youtube.com/watch?v=W86oVlnLqY4',
+            ven_7: 'https://www.youtube.com/watch?v=SZBWY0Dsu0A',
+            sab_1: 'https://www.youtube.com/watch?v=w6IevIgUfxY',
+            sab_2: 'https://www.youtube.com/watch?v=mgBCOVR1hqw',
+            sab_3: 'https://www.youtube.com/watch?v=IyMLKJX4MRU'
+        };
+
+        function getVideoUrl(ex) {
+            return VIDEO_LINKS[ex.id] || `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' exercise tutorial')}`;
+        }
 
         // ==========================================
         // 3. STATO APPLICAZIONE & LOCALSTORAGE
@@ -1274,6 +1178,12 @@
                                     <button type="button" data-start-rest="${ex.rest}" class="btn-rest-trigger px-2.5 py-0.5 rounded-md bg-mfs-green/15 hover:bg-mfs-green/25 border border-mfs-green/40 text-[11px] font-bold text-mfs-green transition flex items-center gap-1">
                                         <span>▶ Avvia Recupero (${ex.rest}")</span>
                                     </button>
+                                </div>
+                                <div class="mt-2 flex items-center justify-between gap-2 bg-red-500/10 border border-red-500/35 rounded-xl px-2.5 py-1.5">
+                                    <span class="text-[11px] font-semibold text-red-200 truncate">Sezione Video • Esecuzione guidata</span>
+                                    <a href="${getVideoUrl(ex)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-500 hover:bg-red-600 text-white text-[11px] font-extrabold transition flex items-center gap-1">
+                                        <span>▶ Apri Video</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
