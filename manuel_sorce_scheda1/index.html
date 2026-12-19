@@ -1155,6 +1155,8 @@
                             <td class="py-1.5 pl-1 pr-2 text-center">
                                 <input type="checkbox" ${curr.done ? 'checked' : ''}
                                     data-ex="${ex.id}" data-set="${s}" data-rest="${ex.rest}"
+                                    data-is-last-set="${s === ex.sets - 1 ? '1' : '0'}"
+                                    data-is-last-exercise="${idx === day.exercises.length - 1 ? '1' : '0'}"
                                     class="set-check w-5 h-5 rounded-md border border-gray-600 bg-[#101010] accent-[#2ecc71] cursor-pointer align-middle">
                             </td>
                         </tr>
@@ -1243,14 +1245,23 @@
             // Checkbox serie completata + avvio automatico timer
             document.querySelectorAll('.set-check').forEach(check => {
                 check.addEventListener('change', (e) => {
-                    const { ex, set, rest } = e.target.dataset;
+                    const { ex, set, rest, isLastSet, isLastExercise } = e.target.dataset;
                     const sIdx = Number(set);
                     const isDone = e.target.checked;
                     updateSetData(state.week, ex, sIdx, 'done', isDone);
                     const row = e.target.closest('tr');
                     if (row) row.classList.toggle('set-row-done', isDone);
-                    if (isDone && rest) {
-                        startTimer(Number(rest));
+                    if (isDone) {
+                        if (isLastSet === '1') {
+                            if (isLastExercise !== '1') {
+                                startTimer(150);
+                                showToast('💪 Esercizio completato! Recupero 02:30 per il prossimo.');
+                            } else {
+                                showToast('🏁 Seduta completata! Nessun recupero finale.');
+                            }
+                        } else if (rest) {
+                            startTimer(Number(rest));
+                        }
                     }
                 });
             });
