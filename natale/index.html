@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MY FITNESS SCIENCE • Mantenimento Natale (15-20 Min)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        mfs: {
+                            bg: '#0d0d0d',
+                            card: '#161616',
+                            surface: '#1f1f1f',
+                            border: '#2a2a2a',
+                            green: '#2ecc71',
+                            greenDark: '#25a25a',
+                            muted: '#9ca3af',
+                            red: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 112px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .set-row-done {
+            background-color: rgba(46, 204, 113, 0.09);
+        }
+        .set-check:checked {
+            background-color: #2ecc71;
+            border-color: #2ecc71;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-mfs-green selection:text-black">
+
+    <!-- HEADER BRANDIZZATO MFS NATALE -->
+    <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-mfs-border">
+        <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-mfs-green shadow-[0_0_8px_#2ecc71]"></span>
+                        <h1 class="text-base sm:text-lg font-black tracking-wider uppercase text-white">
+                            MY FITNESS <span class="text-mfs-green">SCIENCE</span>
+                        </h1>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/35">
+                            🎄 Natale
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-mfs-muted font-medium mt-0.5">
+                        Protocollo Mantenimento • 2 Settimane • Express 15–20 Min
+                    </p>
+                </div>
+                <button id="btnInfoModal" type="button" class="shrink-0 bg-mfs-surface hover:bg-[#2a2a2a] border border-mfs-border text-xs font-semibold text-gray-200 px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4 text-mfs-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Guida</span>
+                </button>
+            </div>
+
+            <!-- SELETTORE 3 LIVELLI PER ATTREZZATURA -->
+            <nav id="levelTabs" class="mt-3 grid grid-cols-3 gap-1.5" aria-label="Livelli di attrezzatura">
+                <!-- Generato da JS -->
+            </nav>
+
+            <!-- SELETTORE SETTIMANA / SEDUTA + PROGRESSO -->
+            <div class="mt-2.5 flex items-center justify-between gap-2 bg-mfs-card border border-mfs-border rounded-xl p-2">
+                <div class="flex items-center gap-1.5">
+                    <select id="sessionSelect" aria-label="Seleziona settimana e seduta" class="bg-mfs-surface text-mfs-green font-bold text-xs rounded-lg px-2 py-1.5 border border-mfs-border focus:outline-none focus:border-mfs-green">
+                        <option value="w1_s1">Sett. 1 • Seduta 1</option>
+                        <option value="w1_s2">Sett. 1 • Seduta 2</option>
+                        <option value="w1_s3">Sett. 1 • Seduta 3</option>
+                        <option value="w2_s1">Sett. 2 • Seduta 1</option>
+                        <option value="w2_s2">Sett. 2 • Seduta 2</option>
+                        <option value="w2_s3">Sett. 2 • Seduta 3</option>
+                    </select>
+                </div>
+                <div class="flex-1 max-w-[175px]">
+                    <div class="flex justify-between text-[11px] font-semibold mb-1">
+                        <span class="text-mfs-muted">Completato</span>
+                        <span id="progressText" class="text-mfs-green">0 / 0 serie</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-mfs-surface rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-mfs-green transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENUTO PRINCIPALE -->
+    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+        <!-- Banner Livello Attivo + Switch Base/Avanzato (se Livello 1) -->
+        <section id="levelBanner" class="bg-mfs-card border border-mfs-border rounded-2xl p-4">
+            <!-- Generato da JS -->
+        </section>
+
+        <!-- Lista Card Esercizi -->
+        <section id="exerciseList" class="space-y-4">
+            <!-- Generato da JS -->
+        </section>
+
+        <!-- Report Fine Allenamento per il Coach -->
+        <section class="bg-mfs-card border border-mfs-border rounded-2xl p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">🎄 Fatto l'allenamento?</h3>
+                    <p class="text-[11px] text-mfs-muted mt-0.5">Manda il riepilogo al coach su WhatsApp per restare sul pezzo anche sotto le feste!</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btnCopyReport" type="button" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-mfs-surface hover:bg-[#2a2a2a] border border-mfs-border text-xs font-bold text-gray-200 transition">
+                        📋 Copia
+                    </button>
+                    <button id="btnWhatsappReport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-mfs-green hover:bg-mfs-greenDark text-black text-xs font-extrabold transition">
+                        💬 Invia su WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-mfs-green text-black text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-2xl text-center max-w-[90vw]">
+        Messaggio
+    </div>
+
+    <!-- TIMER RECUPERO INTEGRATO (STICKY FOOTER) -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 bg-[#121212]/95 backdrop-blur-md border-t border-mfs-border shadow-[0_-8px_24px_rgba(0,0,0,0.65)]">
+        <div class="w-full h-1 bg-mfs-surface">
+            <div id="timerProgressBar" class="h-full bg-mfs-green transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-mfs-surface border border-mfs-border flex items-center justify-center text-mfs-green">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-mfs-muted">Timer Recupero</div>
+                    <div id="timerDisplay" class="text-xl font-black tabular-nums text-white leading-tight">00:00</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button id="btnTimerMinus" type="button" class="px-2.5 py-2 rounded-xl bg-mfs-surface hover:bg-[#2a2a2a] border border-mfs-border text-xs font-bold text-gray-200 transition">-15s</button>
+                <button id="btnTimerPlus" type="button" class="px-2.5 py-2 rounded-xl bg-mfs-surface hover:bg-[#2a2a2a] border border-mfs-border text-xs font-bold text-gray-200 transition">+15s</button>
+                <button id="btnTimerToggle" type="button" class="px-3.5 py-2 rounded-xl bg-mfs-green hover:bg-mfs-greenDark text-black text-xs font-extrabold transition">Avvia</button>
+                <button id="btnTimerReset" type="button" class="px-2.5 py-2 rounded-xl bg-mfs-surface hover:bg-[#2a2a2a] border border-mfs-border text-xs font-bold text-mfs-muted transition" title="Reset">↺</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALE GUIDA RAPIDA -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-mfs-card border border-mfs-border rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-mfs-border pb-3 mb-4">
+                <h2 class="text-base font-extrabold uppercase tracking-wide text-white">
+                    Guida <span class="text-mfs-green">Mantenimento Natale</span>
+                </h2>
+                <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-lg bg-mfs-surface text-gray-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="space-y-3.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <div class="bg-mfs-surface border-l-4 border-mfs-green rounded-r-xl p-3">
+                    <h3 class="font-bold text-white uppercase text-xs mb-1">1. Scegli in base a cosa hai oggi</h3>
+                    <p>I 3 livelli non indicano quanto sei "bravo", ma <strong>dove ti trovi</strong>: se sei a casa senza nulla usa il <strong>Livello 1</strong> (puoi scegliere tra <em>Base</em> e <em>Avanzato</em>); se hai i manubri fino a 10 kg usa il <strong>Livello 2</strong>; se vai in palestra usa il <strong>Livello 3</strong>.</p>
+                </div>
+                <div class="bg-mfs-surface border-l-4 border-blue-400 rounded-r-xl p-3">
+                    <h3 class="font-bold text-white uppercase text-xs mb-1">2. Obiettivo: 15–20 Minuti, 2-3 volte/sett.</h3>
+                    <p>Queste due settimane servono a <strong>mantenere forza, tono e ritmo</strong> senza stress. Fai 2 o 3 sedute a settimana: rispettando i recuperi del timer integrato finirai sempre in 15–20 minuti netti.</p>
+                </div>
+                <div class="bg-mfs-surface border-l-4 border-yellow-400 rounded-r-xl p-3">
+                    <h3 class="font-bold text-white uppercase text-xs mb-1">3. Come rendere allenanti i pesi leggeri</h3>
+                    <p>A corpo libero o col kit manubri da 10 kg, il segreto è il <strong>controllo</strong>: scendi lentamente in <strong>3 secondi</strong>, fai una piccola pausa nel punto difficile e spingi deciso in salita.</p>
+                </div>
+                <div class="bg-mfs-surface border-l-4 border-red-400 rounded-r-xl p-3">
+                    <h3 class="font-bold text-white uppercase text-xs mb-1">4. Goditi le feste!</h3>
+                    <p>Allenati quei 20 minuti, goditi pranzi e cene in serenità e a gennaio ripartiamo ancora più carichi. Buone Feste dal team <strong>My Fitness Science</strong>! 🎄</p>
+                </div>
+            </div>
+            <button id="btnCloseModalBottom" type="button" class="mt-5 w-full py-2.5 rounded-xl bg-mfs-green text-black font-extrabold text-sm hover:bg-mfs-greenDark transition">Perfetto, iniziamo!</button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATABASE ALLENAMENTI (3 LIVELLI ATTREZZATURA)
+        // ==========================================
+        const LEVELS = {
+            liv1: {
+                id: 'liv1',
+                tabIcon: '🏠',
+                tabTitle: 'Liv. 1',
+                tabSub: 'Casa • 0 Attrezzi',
+                badge: '🏠 CASA • ZERO ATTREZZI • 15–18 MIN',
+                badgeColor: 'bg-mfs-green/15 text-mfs-green border-mfs-green/40',
+                title: 'Livello 1 — Corpo Libero a Casa',
+                subtitle: 'Zero attrezzi: ti bastano una sedia, un tappetino e un asciugamano. Scegli sotto tra variante Base e Avanzata.',
+                hasSublevel: true,
+                sublevels: {
+                    base: {
+                        note: 'Modalità BASE: movimenti guidati e sicuri. Scendi controllato e mantieni sempre la postura pulita.',
+                        exercises: [
+                            {
+                                id: 'l1b_1',
+                                tag: 'GAMBE • SQUAT',
+                                name: 'Box Squat su Sedia',
+                                sets: 3, reps: '12 reps', rest: 45, unit: 'rpe/note',
+                                video: 'https://www.youtube.com/watch?v=P-yaD24bUE8',
+                                setup: 'Piedi larghezza spalle davanti a una sedia stabile, punte leggermente extraruotate.',
+                                cue: 'Scendi controllato portando il bacino indietro, sfiora la sedia coi glutei (senza sederti di peso) e risali spingendo su tutto il piede.',
+                                tip: 'Tieni il petto aperto e le ginocchia in linea con le punte dei piedi.'
+                            },
+                            {
+                                id: 'l1b_2',
+                                tag: 'SPINTA • PETTO & TRICIPITI',
+                                name: 'Push-Up Rialzati (Tavolo / Divano)',
+                                sets: 3, reps: '10–12 reps', rest: 45, unit: 'altezza',
+                                video: 'https://www.youtube.com/watch?v=NEdo_I3OuVk',
+                                setup: 'Mani appoggiate su un piano stabile (tavolo, scrivania o bracciolo del divano), corpo teso come una tavola.',
+                                cue: 'Scendi lentamente portando il petto verso il bordo con i gomiti a 45° dal busto, poi spingi forte tornando su.',
+                                tip: 'Più il piano è alto più è facile; abbassa l’appoggio se senti che è troppo leggero.'
+                            },
+                            {
+                                id: 'l1b_3',
+                                tag: 'TIRATA • DORSO & POSTURA',
+                                name: 'Superman Pull a Terra',
+                                sets: 3, reps: '12 reps', rest: 45, unit: 'fermo',
+                                video: 'https://www.youtube.com/watch?v=0rVIf0RpZcA',
+                                setup: 'Sdraiato a pancia in giù sul tappetino, braccia distese davanti a te, sguardo rivolto al pavimento.',
+                                cue: 'Solleva leggermente petto e braccia, poi tira i gomiti indietro verso i fianchi stringendo forte le scapole per 2 secondi.',
+                                tip: 'Non iperestendere il collo: guarda sempre verso il tappetino.'
+                            },
+                            {
+                                id: 'l1b_4',
+                                tag: 'CATENA POSTERIORE • GLUTEI',
+                                name: 'Ponte Glutei a Terra (Fermo 2")',
+                                sets: 3, reps: '15 reps', rest: 45, unit: 'fermo',
+                                video: 'https://www.youtube.com/watch?v=X_IGw8U_e38',
+                                setup: 'Sdraiato supino, ginocchia piegate, talloni vicini ai glutei e braccia lungo i fianchi.',
+                                cue: 'Spingi forte sui talloni sollevando il bacino fino ad allineare spalle, anche e ginocchia. Stringi i glutei per 2 secondi in alto.',
+                                tip: 'Evita di inarcare la bassa schiena: il lavoro deve arrivare solo dai glutei.'
+                            },
+                            {
+                                id: 'l1b_5',
+                                tag: 'CORE • ADDOME COMPLETO',
+                                name: 'Plank Ginocchia (30") + Crunch Classico (15)',
+                                sets: 3, reps: '30" + 15', rest: 45, unit: 'sec/reps',
+                                video: 'https://www.youtube.com/watch?v=UQ78pw0WNZI',
+                                setup: 'Esegui prima il Plank sugli avambracci in appoggio sulle ginocchia, poi passa subito al Crunch supino.',
+                                cue: 'Nel Plank tieni addome e glutei stretti; nel Crunch solleva solo le scapole da terra espirando forte.',
+                                tip: 'Zero strattoni sul collo durante il crunch: guarda un punto fisso sul soffitto.'
+                            }
+                        ]
+                    },
+                    avanzato: {
+                        note: 'Modalità AVANZATA: usa fermo di 2" e discesa lenta (3") per rendere il corpo libero intenso come in sala.',
+                        exercises: [
+                            {
+                                id: 'l1a_1',
+                                tag: 'GAMBE • SQUAT',
+                                name: 'Squat Corpo Libero (fermo 2") o Affondi Indietro',
+                                sets: 3, reps: '15 reps', rest: 45, unit: 'variante',
+                                video: 'https://www.youtube.com/watch?v=eFEVKmp3M4g',
+                                setup: 'Piedi larghezza spalle, core attivo. In alternativa esegui Affondi indietro alternati (10 per gamba).',
+                                cue: 'Scendi lento in 3 secondi, mantieni 2 secondi di fermo pieno in buca senza rilassarti e risali esplosivo.',
+                                tip: 'Vuoi renderlo più duro? Indossa uno zaino carico di libri/bottiglie d’acqua!'
+                            },
+                            {
+                                id: 'l1a_2',
+                                tag: 'SPINTA • PETTO & TRICIPITI',
+                                name: 'Push-Up a Terra (o Dips tra due sedie)',
+                                sets: 3, reps: '12–15 reps', rest: 45, unit: 'variante',
+                                video: 'https://www.youtube.com/watch?v=c-lBErfxszs',
+                                setup: 'Mani leggermente più larghe delle spalle, corpo rigido da testa a talloni, glutei e addome contratti.',
+                                cue: 'Scendi controllato fino a sfiorare terra col petto mantenendo i gomiti a 45°, poi spingi deciso.',
+                                tip: 'Se scegli i Dips tra due sedie, assicurati che siano stabili o appoggiate contro un muro.'
+                            },
+                            {
+                                id: 'l1a_3',
+                                tag: 'TIRATA • DORSO & BICIPITI',
+                                name: 'Rematore alla Porta con Asciugamano',
+                                sets: 3, reps: '12 reps', rest: 45, unit: 'inclinaz.',
+                                video: 'https://www.youtube.com/watch?v=qKPFGBL2jhg',
+                                setup: 'Avvolgi un asciugamano robusto attorno a una maniglia sicura (o stipite), afferra i lembi e inclinati indietro.',
+                                cue: 'Tira il petto verso le mani portando i gomiti lungo i fianchi e stringendo forte le scapole 1" in chiusura.',
+                                tip: 'Più avanzi con i piedi verso la porta, più l’esercizio diventa impegnativo.'
+                            },
+                            {
+                                id: 'l1a_4',
+                                tag: 'CATENA POSTERIORE • GLUTEI',
+                                name: 'Ponte Glutei Monopodalico (1 Gamba)',
+                                sets: 3, reps: '10 / lato', rest: 45, unit: 'fermo',
+                                video: 'https://www.youtube.com/watch?v=n1IZ168x2Bw',
+                                setup: 'Sdraiato supino, un piede ben piantato a terra e l’altra gamba sollevata verso l’alto o flessa al petto.',
+                                cue: 'Spingi sul tallone a terra portando il bacino in alto senza farlo ruotare, tieni 1" e scendi controllato.',
+                                tip: 'Completa tutte le ripetizioni su un lato prima di cambiare gamba.'
+                            },
+                            {
+                                id: 'l1a_5',
+                                tag: 'CORE • ADDOME COMPLETO',
+                                name: 'Plank Classico (40") + Reverse Crunch (15)',
+                                sets: 3, reps: '40" + 15', rest: 45, unit: 'sec/reps',
+                                video: 'https://www.youtube.com/watch?v=I-qRngqd2wY',
+                                setup: 'Superset core senza pausa tra Plank sugli avambracci e Reverse Crunch (addominali bassi).',
+                                cue: 'Nel Plank retroverti leggermente il bacino; nel Reverse Crunch stacca il bacino da terra portando le ginocchia al petto lentamente.',
+                                tip: 'Controlla la discesa delle gambe senza mai inarcare la zona lombare.'
+                            }
+                        ]
+                    }
+                }
+            },
+            liv2: {
+                id: 'liv2',
+                tabIcon: '🏋️‍♂️',
+                tabTitle: 'Liv. 2',
+                tabSub: 'Kit Manubri (10kg)',
+                badge: '🏋️‍♂️ CASA • KIT MANUBRI (MAX 10 KG) • 18–20 MIN',
+                badgeColor: 'bg-blue-500/15 text-blue-400 border-blue-500/40',
+                title: 'Livello 2 — Casa con Kit Manubri (es. Decathlon)',
+                subtitle: 'Studiato per manubri componibili fino a 10 kg l’uno: tempo lento in discesa (3") per massimo stimolo muscolare.',
+                hasSublevel: false,
+                note: 'CONSIGLIO COACH: se 10+10 kg ti sembrano gestibili su gambe o spinta, rallenta la discesa a 3 secondi pieni e riduci il recupero a 45".',
+                exercises: [
+                    {
+                        id: 'l2_1',
+                        tag: 'GAMBE • SPINTA',
+                        name: 'Squat con Manubri (o Affondi / Bulgarian)',
+                        sets: 3, reps: '12 reps', rest: 60, unit: 'kg/man.',
+                        video: 'https://www.youtube.com/watch?v=eLX_dyvooKQ',
+                        setup: 'Tieni un manubrio al petto (Goblet) oppure due manubri lungo i fianchi. Se sono leggeri, fai Affondi o Bulgarian Split Squat (10/lato).',
+                        cue: 'Scendi lento in 3 secondi, mantieni il busto fiero e spingi forte verso l’alto.',
+                        tip: 'In caso di Affondi/Bulgarian con 2 manubri da 10 kg lo stimolo sui glutei e quadricipiti raddoppia.'
+                    },
+                    {
+                        id: 'l2_2',
+                        tag: 'CATENA POSTERIORE • RDL',
+                        name: 'Stacchi Rumeni (RDL) con Manubri',
+                        sets: 3, reps: '12 reps', rest: 60, unit: 'kg/man.',
+                        video: 'https://www.youtube.com/watch?v=vnEANU7BqqY',
+                        setup: 'Manubri aderenti alle cosce, ginocchia morbide (semi-flesse), schiena neutra e petto aperto.',
+                        cue: 'Spingi il bacino indietro facendo scorrere i manubri vicino alle gambe in 3", senti tirare i femorali, poi chiudi forte con i glutei.',
+                        tip: 'Non scendere oltre metà tibia se senti che la schiena inizia a incurvarsi.'
+                    },
+                    {
+                        id: 'l2_3',
+                        tag: 'SPINTA UPPER • SPALLE / PETTO',
+                        name: 'Lento Avanti (Military Press) con Manubri',
+                        sets: 3, reps: '10–12 reps', rest: 60, unit: 'kg/man.',
+                        video: 'https://www.youtube.com/watch?v=k6tzKisR3NY',
+                        setup: 'In piedi o seduto su sedia con schienale, manubri all’altezza delle spalle e gomiti leggermente avanti (30°).',
+                        cue: 'Spingi i manubri sopra la testa senza inarcare la schiena e scendi controllato in 2–3 secondi.',
+                        tip: 'Preferisci focus petto? Puoi alternarlo con Floor Press a terra con i manubri.'
+                    },
+                    {
+                        id: 'l2_4',
+                        tag: 'TIRATA UPPER • DORSO',
+                        name: 'Rematore con Manubri (1 o 2 Braccia)',
+                        sets: 3, reps: '12 reps', rest: 60, unit: 'kg/man.',
+                        video: 'https://www.youtube.com/watch?v=qN54-QNO1eQ',
+                        setup: 'Busto inclinato a 45° (con 2 manubri) oppure mano e ginocchio in appoggio su una sedia/divano (1 braccio alla volta).',
+                        cue: 'Porta il manubrio verso l’anca (non verso la spalla), stringi la scapola per 1" e distendi bene il braccio in basso.',
+                        tip: 'Mantieni la schiena piatta e non ruotare il busto per darti slancio.'
+                    },
+                    {
+                        id: 'l2_5',
+                        tag: 'FINISHER • BRACCIA + CORE',
+                        name: 'Curl Manubri (12) + French Press (12) + Plank (35")',
+                        sets: 3, reps: '12+12+35"', rest: 45, unit: 'kg/sec',
+                        video: 'https://www.youtube.com/watch?v=2jpteC44QKg',
+                        setup: 'Triset rapido senza pause: Curl bicipiti in piedi → French Press tricipiti sopra la testa (1 manubrio a due mani o 2 leggeri) → Plank.',
+                        cue: 'Nel Curl tieni i gomiti fermi ai fianchi; nel French Press scendi bene dietro la nuca tenendo i gomiti stretti; chiudi col Plank.',
+                        tip: 'Tutorial French Press Tricipiti: <a href="https://www.youtube.com/watch?v=b_r_LW4HEcM" target="_blank" rel="noopener noreferrer" class="text-mfs-green underline font-bold">apri video qui</a>.'
+                    }
+                ]
+            },
+            liv3: {
+                id: 'liv3',
+                tabIcon: '🏟️',
+                tabTitle: 'Liv. 3',
+                tabSub: 'Palestra • 20 Min',
+                badge: '🏟️ PALESTRA • EXPRESS SUPERSET • 20 MIN',
+                badgeColor: 'bg-orange-500/15 text-orange-400 border-orange-500/40',
+                title: 'Livello 3 — Palestra Vera e Propria (Express)',
+                subtitle: 'I 6 fondamentali che già conosci, accoppiati in Superset per mantenere forza e volumi in soli 20 minuti.',
+                hasSublevel: false,
+                note: 'FORMATO SUPERSET: esegui esercizio A + esercizio B di fila, poi recupera 60–90" prima di ripartire. Zero tempi morti!',
+                exercises: [
+                    {
+                        id: 'l3_1',
+                        tag: 'SUPERSET 1A • GAMBE',
+                        name: 'Squat (Bilanciere o Manubri)',
+                        sets: 3, reps: '8–10 reps', rest: 15, unit: 'kg',
+                        video: 'https://www.youtube.com/watch?v=MLoZuAkIyZI',
+                        setup: 'Carico gestibile (RPE 7–8, lascia sempre 2 reps di margine). Passa subito agli Stacchi Rumeni al termine della serie.',
+                        cue: 'Scendi sotto il parallelo con controllo, core compatto e risalita esplosiva.',
+                        tip: 'Spunta la serie e passa subito all’esercizio 1B (pausa breve di transizione).'
+                    },
+                    {
+                        id: 'l3_2',
+                        tag: 'SUPERSET 1B • CATENA POST.',
+                        name: 'Stacchi Rumeni — RDL (Bilanciere o Manubri)',
+                        sets: 3, reps: '8–10 reps', rest: 75, unit: 'kg',
+                        video: 'https://www.youtube.com/watch?v=5rIqP63yWFg',
+                        setup: 'Subito dopo lo Squat. Bilanciere o manubri vicini alle gambe, scapole chiuse e schiena neutra.',
+                        cue: 'Spingi il bacino indietro fino al massimo allungamento dei femorali, poi estendi l’anca con decisione.',
+                        tip: 'Al termine di 1A + 1B recupera 75" pieni prima del giro successivo.'
+                    },
+                    {
+                        id: 'l3_3',
+                        tag: 'SUPERSET 2A • SPINTA UPPER',
+                        name: 'Panca Piana (oppure Dips / Military Press)',
+                        sets: 3, reps: '8–10 reps', rest: 15, unit: 'kg',
+                        video: 'https://www.youtube.com/watch?v=hWbUlkb5Ms4',
+                        setup: 'Scegli il fondamentale di spinta libero in sala (Panca bilanciere/manubri, Dips alle parallele o Lento Avanti).',
+                        cue: 'Scapole addotte e depresse, fermo leggero al petto e spinta controllata. Poi passa subito alla tirata 2B.',
+                        tip: 'Puoi variare fondamentale tra una seduta e l’altra durante le due settimane.'
+                    },
+                    {
+                        id: 'l3_4',
+                        tag: 'SUPERSET 2B • TIRATA UPPER',
+                        name: 'Trazioni alla Sbarra (o Lat Machine Prona/Inversa)',
+                        sets: 3, reps: '8–10 reps', rest: 75, unit: 'kg',
+                        video: 'https://www.youtube.com/watch?v=hnSqbBk15tw',
+                        setup: 'Subito dopo la spinta 2A. Sbarra (se le chiudi pulite) oppure Lat Machine con presa prona o inversa.',
+                        cue: 'Inizia il movimento deprimendo le scapole e tira portando i gomiti verso i fianchi, petto verso la sbarra.',
+                        tip: 'Tutorial Trazioni alla sbarra: <a href="https://www.youtube.com/watch?v=Ai4S1uzMP7A" target="_blank" rel="noopener noreferrer" class="text-mfs-green underline font-bold">apri video qui</a>.'
+                    },
+                    {
+                        id: 'l3_5',
+                        tag: 'FINISHER • BRACCIA & CORE',
+                        name: 'Curl Manubri (10–12) + French Press (10–12) + Plank/Addome (40")',
+                        sets: 2, reps: '12+12+40"', rest: 45, unit: 'kg/sec',
+                        video: 'https://www.youtube.com/watch?v=b_r_LW4HEcM',
+                        setup: '2 giri rapidi finali (o 3 se hai ancora 3 minuti) per pompare braccia e chiudere l’addome.',
+                        cue: 'Curl Manubri → French Press (manubri o bilanciere EZ) → Plank o Addominali Bassi (Reverse Crunch / Leg Raises).',
+                        tip: 'Tutorial Curl Manubri: <a href="https://www.youtube.com/watch?v=2jpteC44QKg" target="_blank" rel="noopener noreferrer" class="text-mfs-green underline font-bold">apri video qui</a>.'
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 2. STATO APPLICAZIONE & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'mfs_natale_2026_v1';
+        let state = {
+            levelId: 'liv1',
+            sublevel: 'base', // 'base' | 'avanzato' (solo per liv1)
+            session: 'w1_s1',
+            logs: {} // logs[session][exId][setIdx] = { load: '', reps: '', done: false }
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        if (LEVELS[parsed.levelId]) state.levelId = parsed.levelId;
+                        if (parsed.sublevel === 'base' || parsed.sublevel === 'avanzato') state.sublevel = parsed.sublevel;
+                        if (parsed.session) state.session = parsed.session;
+                        if (parsed.logs && typeof parsed.logs === 'object') state.logs = parsed.logs;
+                    }
+                }
+            } catch (e) {
+                console.warn('localStorage non leggibile:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('localStorage non scrivibile:', e);
+            }
+        }
+
+        function getActiveExercises() {
+            const lvl = LEVELS[state.levelId] || LEVELS.liv1;
+            if (lvl.hasSublevel) {
+                return lvl.sublevels[state.sublevel].exercises;
+            }
+            return lvl.exercises;
+        }
+
+        function getActiveNote() {
+            const lvl = LEVELS[state.levelId] || LEVELS.liv1;
+            if (lvl.hasSublevel) {
+                return lvl.sublevels[state.sublevel].note;
+            }
+            return lvl.note;
+        }
+
+        function getSetData(session, exId, setIdx) {
+            if (!state.logs[session] || !state.logs[session][exId]) {
+                return { load: '', reps: '', done: false };
+            }
+            return state.logs[session][exId][setIdx] || { load: '', reps: '', done: false };
+        }
+
+        function updateSetData(session, exId, setIdx, field, value) {
+            if (!state.logs[session]) state.logs[session] = {};
+            if (!state.logs[session][exId]) state.logs[session][exId] = {};
+            if (!state.logs[session][exId][setIdx]) state.logs[session][exId][setIdx] = { load: '', reps: '', done: false };
+            state.logs[session][exId][setIdx][field] = value;
+            saveState();
+            updateProgress();
+        }
+
+        // ==========================================
+        // 3. TIMER DI RECUPERO CON SEGNALE ACUSTICO
+        // ==========================================
+        let timerRemaining = 0;
+        let timerTotal = 0;
+        let timerRunning = false;
+        let timerInterval = null;
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mins = Math.floor(s / 60);
+            const secs = s % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function playBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                [0, 0.22].forEach(offset => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime + offset);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + offset);
+                    osc.stop(ctx.currentTime + offset + 0.18);
+                });
+            } catch (e) {
+                console.warn('Audio non supportato:', e);
+            }
+        }
+
+        function updateTimerUI() {
+            const display = document.getElementById('timerDisplay');
+            const bar = document.getElementById('timerProgressBar');
+            const btnToggle = document.getElementById('btnTimerToggle');
+            if (!display || !bar || !btnToggle) return;
+
+            display.textContent = formatTime(timerRemaining);
+            const pct = timerTotal > 0 ? Math.min(100, Math.max(0, (timerRemaining / timerTotal) * 100)) : 0;
+            bar.style.width = `${pct}%`;
+            btnToggle.textContent = timerRunning ? 'Pausa' : 'Avvia';
+            display.classList.toggle('text-mfs-green', timerRunning && timerRemaining > 0);
+            display.classList.toggle('text-white', !timerRunning || timerRemaining === 0);
+        }
+
+        function stopTimerInterval() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerRunning = false;
+        }
+
+        function startTimer(seconds) {
+            stopTimerInterval();
+            timerRemaining = Math.max(0, Number(seconds) || 45);
+            timerTotal = timerRemaining;
+            if (timerRemaining === 0) {
+                updateTimerUI();
+                return;
+            }
+            timerRunning = true;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timerRemaining--;
+                if (timerRemaining <= 0) {
+                    timerRemaining = 0;
+                    stopTimerInterval();
+                    playBeep();
+                    showToast('⏱️ Recupero finito! Vai con la prossima serie!');
+                }
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            if (timerRunning) {
+                stopTimerInterval();
+                updateTimerUI();
+            } else {
+                if (timerRemaining <= 0) {
+                    timerRemaining = timerTotal > 0 ? timerTotal : 45;
+                    timerTotal = timerRemaining;
+                }
+                timerRunning = true;
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    timerRemaining--;
+                    if (timerRemaining <= 0) {
+                        timerRemaining = 0;
+                        stopTimerInterval();
+                        playBeep();
+                        showToast('⏱️ Recupero finito! Vai con la prossima serie!');
+                    }
+                    updateTimerUI();
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            stopTimerInterval();
+            timerRemaining = 0;
+            timerTotal = 0;
+            updateTimerUI();
+        }
+
+        function adjustTimer(delta) {
+            timerRemaining = Math.max(0, timerRemaining + delta);
+            if (timerRemaining > timerTotal) timerTotal = timerRemaining;
+            if (timerRemaining === 0) stopTimerInterval();
+            updateTimerUI();
+        }
+
+        document.getElementById('btnTimerMinus').addEventListener('click', () => adjustTimer(-15));
+        document.getElementById('btnTimerPlus').addEventListener('click', () => adjustTimer(15));
+        document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+        document.getElementById('btnTimerReset').addEventListener('click', resetTimer);
+
+        // ==========================================
+        // 4. RENDERING INTERFACCIA
+        // ==========================================
+        function renderLevelTabs() {
+            const nav = document.getElementById('levelTabs');
+            nav.innerHTML = Object.values(LEVELS).map(lvl => {
+                const isActive = lvl.id === state.levelId;
+                return `
+                    <button type="button" data-level="${lvl.id}"
+                        class="level-tab flex flex-col items-center justify-center py-2 px-1.5 rounded-xl border transition text-center ${
+                            isActive
+                                ? 'bg-mfs-green text-black border-mfs-green shadow-[0_0_14px_rgba(46,204,113,0.3)]'
+                                : 'bg-mfs-card text-gray-300 border-mfs-border hover:bg-mfs-surface'
+                        }">
+                        <span class="text-xs sm:text-sm font-black leading-tight">${lvl.tabIcon} ${lvl.tabTitle}</span>
+                        <span class="text-[10px] font-semibold mt-0.5 leading-tight ${isActive ? 'text-black/80' : 'text-mfs-muted'}">${lvl.tabSub}</span>
+                    </button>
+                `;
+            }).join('');
+
+            nav.querySelectorAll('.level-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.levelId = btn.dataset.level;
+                    saveState();
+                    renderAll();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function renderBanner() {
+            const lvl = LEVELS[state.levelId] || LEVELS.liv1;
+            const note = getActiveNote();
+            const banner = document.getElementById('levelBanner');
+
+            const sublevelSwitchHtml = lvl.hasSublevel ? `
+                <div class="mt-3.5 pt-3 border-t border-mfs-border">
+                    <div class="text-[10px] uppercase tracking-wider font-extrabold text-mfs-muted mb-2">Scegli la tua variante Corpo Libero:</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-sub="base" class="sublevel-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 ${
+                            state.sublevel === 'base'
+                                ? 'bg-mfs-green text-black border-mfs-green shadow-[0_0_10px_rgba(46,204,113,0.25)]'
+                                : 'bg-mfs-surface text-gray-300 border-mfs-border hover:bg-[#2a2a2a]'
+                        }">
+                            <span>🟢 BASE</span>
+                            <span class="text-[10px] font-semibold opacity-80">(Guidato)</span>
+                        </button>
+                        <button type="button" data-sub="avanzato" class="sublevel-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1.5 ${
+                            state.sublevel === 'avanzato'
+                                ? 'bg-mfs-green text-black border-mfs-green shadow-[0_0_10px_rgba(46,204,113,0.25)]'
+                                : 'bg-mfs-surface text-gray-300 border-mfs-border hover:bg-[#2a2a2a]'
+                        }">
+                            <span>🔥 AVANZATO</span>
+                            <span class="text-[10px] font-semibold opacity-80">(Intenso)</span>
+                        </button>
+                    </div>
+                </div>
+            ` : '';
+
+            banner.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${lvl.badgeColor}">${lvl.badge}</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">${lvl.title}</h2>
+                <p class="text-xs text-mfs-muted mt-1 leading-relaxed">${lvl.subtitle}</p>
+                ${sublevelSwitchHtml}
+                ${note ? `
+                    <div class="mt-3 bg-[#121f17] border border-mfs-green/30 rounded-xl p-2.5 text-xs text-gray-200 leading-relaxed">
+                        <span class="text-mfs-green font-extrabold">💡</span> ${note}
+                    </div>
+                ` : ''}
+            `;
+
+            banner.querySelectorAll('.sublevel-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.sublevel = btn.dataset.sub;
+                    saveState();
+                    renderBanner();
+                    renderExercises();
+                });
+            });
+        }
+
+        function renderExercises() {
+            const exercises = getActiveExercises();
+            const list = document.getElementById('exerciseList');
+
+            list.innerHTML = exercises.map((ex, idx) => {
+                let rowsHtml = '';
+                for (let s = 0; s < ex.sets; s++) {
+                    const curr = getSetData(state.session, ex.id, s);
+                    rowsHtml += `
+                        <tr class="border-t border-mfs-border/70 transition-colors ${curr.done ? 'set-row-done' : ''}">
+                            <td class="py-2 pl-2 pr-1 text-center font-bold text-xs text-mfs-muted">${s + 1}</td>
+                            <td class="py-1.5 px-1.5">
+                                <input type="text" placeholder="${ex.unit}" value="${curr.load}"
+                                    data-ex="${ex.id}" data-set="${s}" data-field="load"
+                                    class="log-input w-full bg-[#101010] border border-mfs-border rounded-lg px-2 py-1.5 text-xs text-white text-center font-semibold focus:outline-none focus:border-mfs-green">
+                            </td>
+                            <td class="py-1.5 px-1.5">
+                                <input type="text" placeholder="${ex.reps}" value="${curr.reps}"
+                                    data-ex="${ex.id}" data-set="${s}" data-field="reps"
+                                    class="log-input w-full bg-[#101010] border border-mfs-border rounded-lg px-2 py-1.5 text-xs text-white text-center font-semibold focus:outline-none focus:border-mfs-green">
+                            </td>
+                            <td class="py-1.5 pl-1 pr-2 text-center">
+                                <input type="checkbox" ${curr.done ? 'checked' : ''}
+                                    data-ex="${ex.id}" data-set="${s}" data-rest="${ex.rest}"
+                                    data-is-last-set="${s === ex.sets - 1 ? '1' : '0'}"
+                                    data-is-last-exercise="${idx === exercises.length - 1 ? '1' : '0'}"
+                                    class="set-check w-5 h-5 rounded-md border border-gray-600 bg-[#101010] accent-[#2ecc71] cursor-pointer align-middle">
+                            </td>
+                        </tr>
+                    `;
+                }
+
+                return `
+                    <article class="bg-mfs-card border border-mfs-border rounded-2xl p-4 shadow-lg">
+                        <!-- Intestazione Card -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="w-6 h-6 rounded-lg bg-mfs-green/15 border border-mfs-green/40 text-mfs-green text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-mfs-green">${ex.tag}</span>
+                                </div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug mt-1.5">${ex.name}</h3>
+                            </div>
+                        </div>
+
+                        <!-- Badge Serie + Timer Rapido -->
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-mfs-surface border border-mfs-border text-[11px] font-extrabold text-gray-100">${ex.sets} × ${ex.reps}</span>
+                            <button type="button" data-start-rest="${ex.rest}" class="btn-rest-trigger px-2.5 py-1 rounded-lg bg-mfs-green/15 hover:bg-mfs-green/25 border border-mfs-green/40 text-[11px] font-bold text-mfs-green transition">
+                                ▶ Recupero ${ex.rest}"
+                            </button>
+                        </div>
+
+                        <!-- Sezione Video Tutorial Diretto -->
+                        <div class="mt-2.5 flex items-center justify-between gap-2 bg-red-500/10 border border-red-500/35 rounded-xl px-3 py-2">
+                            <span class="text-[11px] font-semibold text-red-200 truncate">🎥 Video Esecuzione Guidata</span>
+                            <a href="${ex.video}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1 rounded-lg bg-red-500 hover:bg-red-600 text-white text-[11px] font-extrabold transition">
+                                ▶ Apri Video
+                            </a>
+                        </div>
+
+                        <!-- Guida Rapida in 3 Punti -->
+                        <div class="mt-3 bg-mfs-surface/65 border border-mfs-border/70 rounded-xl p-3 space-y-1.5 text-xs text-gray-300 leading-relaxed">
+                            <p><strong class="text-white">Setup:</strong> ${ex.setup}</p>
+                            <p><strong class="text-mfs-green">Esecuzione:</strong> ${ex.cue}</p>
+                            <p><strong class="text-yellow-300">Coach Tip:</strong> ${ex.tip}</p>
+                        </div>
+
+                        <!-- Tracker Serie -->
+                        <div class="mt-3 overflow-x-auto rounded-xl border border-mfs-border bg-[#121212]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-[10px] uppercase tracking-wider text-mfs-muted bg-mfs-surface/80">
+                                        <th class="py-2 pl-2 pr-1 text-center w-10">Set</th>
+                                        <th class="py-2 px-1.5 text-center">Carico / Note</th>
+                                        <th class="py-2 px-1.5 text-center">Reps / Sec</th>
+                                        <th class="py-2 pl-1 pr-2 text-center w-12">Fatto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            bindExerciseEvents();
+            updateProgress();
+        }
+
+        function bindExerciseEvents() {
+            document.querySelectorAll('.log-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const { ex, set, field } = e.target.dataset;
+                    updateSetData(state.session, ex, Number(set), field, e.target.value);
+                });
+            });
+
+            document.querySelectorAll('.set-check').forEach(check => {
+                check.addEventListener('change', (e) => {
+                    const { ex, set, rest, isLastSet, isLastExercise } = e.target.dataset;
+                    const isDone = e.target.checked;
+                    updateSetData(state.session, ex, Number(set), 'done', isDone);
+                    const row = e.target.closest('tr');
+                    if (row) row.classList.toggle('set-row-done', isDone);
+
+                    if (isDone) {
+                        if (isLastSet === '1') {
+                            if (isLastExercise === '1') {
+                                resetTimer();
+                                showToast('🎄 Grande! Allenamento completato in 15–20 min!');
+                            } else {
+                                startTimer(60);
+                                showToast('💪 Esercizio chiuso! 60" e passi al prossimo.');
+                            }
+                        } else if (rest) {
+                            startTimer(Number(rest));
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-rest-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    startTimer(Number(btn.dataset.startRest));
+                });
+            });
+        }
+
+        function updateProgress() {
+            const exercises = getActiveExercises();
+            let total = 0;
+            let done = 0;
+            exercises.forEach(ex => {
+                total += ex.sets;
+                for (let s = 0; s < ex.sets; s++) {
+                    if (getSetData(state.session, ex.id, s).done) done++;
+                }
+            });
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `${done} / ${total} serie`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderAll() {
+            document.getElementById('sessionSelect').value = state.session;
+            renderLevelTabs();
+            renderBanner();
+            renderExercises();
+        }
+
+        // ==========================================
+        // 5. EVENTI GLOBALI, REPORT WHATSAPP & MODALE
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+
+        function buildReportText() {
+            const lvl = LEVELS[state.levelId] || LEVELS.liv1;
+            const sessionLabel = document.getElementById('sessionSelect').selectedOptions[0].textContent;
+            const subLabel = lvl.hasSublevel ? ` (${state.sublevel === 'base' ? 'BASE' : 'AVANZATO'})` : '';
+            const exercises = getActiveExercises();
+
+            const lines = [
+                `🎄 MY FITNESS SCIENCE — Mantenimento Natale`,
+                `🏋️ ${lvl.title}${subLabel}`,
+                `📅 ${sessionLabel}`,
+                ``
+            ];
+
+            exercises.forEach((ex, i) => {
+                const setsInfo = [];
+                for (let s = 0; s < ex.sets; s++) {
+                    const d = getSetData(state.session, ex.id, s);
+                    if (d.done || d.load || d.reps) {
+                        const l = d.load ? `${d.load}` : '';
+                        const r = d.reps ? `${d.reps}` : ex.reps;
+                        setsInfo.push(`${l ? l + ' × ' : ''}${r}${d.done ? '✅' : ''}`);
+                    }
+                }
+                lines.push(`${i + 1}. ${ex.name}: ${setsInfo.length ? setsInfo.join(' | ') : 'non registrato'}`);
+            });
+
+            lines.push(``, `💪 Allenamento completato!`);
+            return lines.join('\n');
+        }
+
+        document.getElementById('btnCopyReport').addEventListener('click', () => {
+            const text = buildReportText();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 Report copiato! Incollalo su WhatsApp.');
+            } catch (e) {
+                showToast('Impossibile copiare automaticamente.');
+            }
+            document.body.removeChild(ta);
+        });
+
+        document.getElementById('btnWhatsappReport').addEventListener('click', () => {
+            const text = encodeURIComponent(buildReportText());
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('sessionSelect').addEventListener('change', (e) => {
+            state.session = e.target.value;
+            saveState();
+            renderExercises();
+        });
+
+        const infoModal = document.getElementById('infoModal');
+        const openModal = () => { infoModal.classList.remove('hidden'); infoModal.classList.add('flex'); };
+        const closeModal = () => { infoModal.classList.add('hidden'); infoModal.classList.remove('flex'); };
+
+        document.getElementById('btnInfoModal').addEventListener('click', openModal);
+        document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+        document.getElementById('btnCloseModalBottom').addEventListener('click', closeModal);
+        infoModal.addEventListener('click', (e) => { if (e.target === infoModal) closeModal(); });
+
+        // Avvio
+        loadState();
+        renderAll();
+        updateTimerUI();
+    </script>
+</body>
+</html>
